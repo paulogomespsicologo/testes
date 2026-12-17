@@ -1,0 +1,696 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Escala SRQ-20</title>
+<meta name="claude:search" content="Questionário em português com 20 perguntas de sim ou não sobre os últimos 30 dias (SRQ-20, Self-Reporting Questionnaire), na versão do Espaço GT Psicologia e Psicoterapia. Faz o rastreio de sofrimento mental comum, com pontuação de 0 a 20, ponto de corte e resultado por dimensão: humor depressivo-ansioso, sintomas somáticos, decréscimo de energia vital e pensamentos depressivos. Permite baixar o resultado em PDF. Também chamado de questionário de autorrelato de sintomas.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Layout: faixa de marca em azul-ardósia no topo (logo do Espaço GT), depois uma coluna estreita com uma tela por vez: início, pergunta a pergunta, resultado. Acento em verde-azulado, tirado da logo; o aviso da pergunta 17 usa um tom quente próprio. */
+  :root {
+    --bg: #F1F5F7;
+    --surface: #FFFFFF;
+    --fg: #14202A;
+    --muted: #55626F;
+    --line: #D8E0E6;
+    --accent: #0F7A92;
+    --accent-soft: #DDF0F5;
+    --on-accent: #FFFFFF;
+    --track: #E1E8ED;
+    --band: #1E222B;
+    --z1: #CFE9F0; --z3: #3FA0B8;
+    --warn: #B4472A; --warn-soft: #FCEBE4;
+    --font-display: "Figtree", "Segoe UI", "Helvetica Neue", sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12151C; --surface: #1A1F2A; --fg: #EAF0F4; --muted: #9BA7B4; --line: #2B3341;
+      --accent: #4FC0D8; --accent-soft: #16313B; --on-accent: #06222B; --track: #2A3140;
+      --z1: #213E4A; --z3: #4AA9C1;
+      --warn: #F29A82; --warn-soft: #3A2420;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12151C; --surface: #1A1F2A; --fg: #EAF0F4; --muted: #9BA7B4; --line: #2B3341;
+    --accent: #4FC0D8; --accent-soft: #16313B; --on-accent: #06222B; --track: #2A3140;
+    --z1: #213E4A; --z3: #4AA9C1;
+    --warn: #F29A82; --warn-soft: #3A2420;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    padding: 0 0 56px;
+  }
+
+  /* Faixa de marca */
+  .brand { background: var(--band); border-bottom: 3px solid var(--accent); display: flex; justify-content: center; overflow: hidden; height: 196px; transition: height 0.25s ease; }
+  .brand img { flex: none; height: 100%; width: auto; max-width: none; display: block; }
+  body:not([data-screen="intro"]) .brand { height: 118px; }
+
+  .wrap {
+    max-width: 680px; margin-inline: auto; display: grid; gap: 20px; min-width: 0;
+    padding-block: 24px 0;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
+  .muted { color: var(--muted); }
+  .small { font-size: 13.5px; }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 18px; min-width: 0; }
+  @media (max-width: 440px) { .panel { padding: 18px; } }
+
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .btn { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 10px; padding: 11px 18px; font-weight: 600; min-height: 46px; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn.primary:hover { filter: brightness(1.07); }
+  .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* Início */
+  .byline { display: grid; gap: 2px; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 14px; }
+  .byline strong { font-weight: 600; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; margin: 0; list-style: none; }
+  .facts li { font-size: 14px; color: var(--muted); }
+  .facts b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  .dims { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .dims li { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+  .dims strong { font-weight: 600; }
+  .dims .rng { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-weight: 600; font-size: 14px; }
+  .field input, .field select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; min-height: 46px; width: 100%; }
+  .field input::placeholder { color: var(--muted); opacity: 0.8; }
+
+  /* Questionário */
+  .progress { display: grid; gap: 8px; }
+  .progress-head { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar { height: 6px; background: var(--track); border-radius: 99px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.25s ease; }
+  .stem { font-size: 14px; color: var(--muted); }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 14px; }
+  legend { padding: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 4.6vw, 1.5rem); line-height: 1.3; text-wrap: pretty; margin-bottom: 18px; }
+  legend:focus { outline: none; }
+  .opts { display: grid; gap: 8px; }
+  .opt { position: relative; }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt label { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 52px; cursor: pointer; background: var(--surface); }
+  .opt label:hover { border-color: var(--accent); }
+  .opt .n { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-weight: 600; font-size: 14px; color: var(--muted); }
+  .opt input:checked + label { border-color: var(--accent); background: var(--accent-soft); }
+  .opt input:checked + label .n { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .opt input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .nav { display: flex; justify-content: space-between; gap: 10px; }
+  .care { padding: 12px 14px; border-radius: 8px; background: var(--warn-soft); border-left: 4px solid var(--warn); font-size: 14.5px; display: grid; gap: 6px; }
+  .care strong { font-weight: 600; }
+
+  /* Resultado */
+  #result { display: grid; gap: 20px; }
+  .total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+  .big { font-family: var(--font-display); font-weight: 700; font-size: clamp(3.4rem, 16vw, 5rem); line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .of { font-size: 1.25rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+  .gauge { position: relative; padding-top: 34px; }
+  .segs { display: flex; gap: 3px; }
+  .seg { min-width: 0; display: grid; gap: 6px; }
+  .seg > i { display: block; height: 12px; border-radius: 4px; }
+  .seg span { font-size: 12px; line-height: 1.3; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .seg b { display: block; color: var(--fg); font-weight: 600; }
+  .seg.on b { color: var(--accent); }
+  .pin { position: absolute; top: 0; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: var(--fg); color: var(--surface); border: 2px solid var(--surface); display: grid; place-items: center; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pin::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg); border-bottom: 0; }
+  .subs { display: grid; gap: 20px; }
+  .sub { display: grid; gap: 8px; min-width: 0; }
+  .sub-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+  .sub-head h3 { font-size: 1.05rem; }
+  .sub-val { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .track { position: relative; height: 10px; background: var(--track); border-radius: 99px; }
+  .track > i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 99px; }
+  details { border-top: 1px solid var(--line); padding-top: 14px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 460px; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 0; padding-left: 10px; }
+  tr.yes td { font-weight: 600; }
+  textarea { width: 100%; min-height: 150px; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .note { border-left: 3px solid var(--line); padding-left: 12px; }
+  .help { padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); font-size: 14px; }
+  #status { min-height: 1.2em; }
+
+  /* Rodapé */
+  .foot { display: grid; gap: 2px; text-align: center; font-size: 13px; color: var(--muted); padding-top: 8px; }
+  .foot strong { color: var(--fg); font-weight: 600; }
+  body[data-screen="intro"] .foot { display: none; }
+
+  @media (prefers-reduced-motion: reduce) { .bar > i, .brand { transition: none; } }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<header class="brand"><img src="logo-banner.jpg" alt="Espaço GT – Psicologia e Psicoterapia" width="1400" height="600"></header>
+
+<div class="wrap">
+  <!-- INÍCIO -->
+  <main id="intro" class="panel">
+    <div style="display:grid;gap:8px">
+      <p class="eyebrow">Self-Reporting Questionnaire · SRQ-20</p>
+      <h1>Escala SRQ-20</h1>
+      <p class="muted">Rastreio de sofrimento mental nos últimos 30 dias.</p>
+    </div>
+    <div class="byline">
+      <span>Versão digital</span>
+      <strong>Neuropsicólogo Paulo Gomes · CRP 11/13235</strong>
+    </div>
+    <p>Vinte perguntas sobre sintomas como dor de cabeça, sono, nervosismo, tristeza e cansaço. Para cada uma, você responde apenas sim ou não, pensando nos últimos 30 dias. Algumas perguntas tratam de temas delicados, como pensamentos de acabar com a vida. Responda com sinceridade.</p>
+    <ul class="facts">
+      <li><b>20</b> perguntas</li>
+      <li><b>Sim</b> ou <b>não</b></li>
+      <li><b>~3</b> minutos</li>
+    </ul>
+    <ul class="dims">
+      <li><strong>Humor depressivo-ansioso <span class="rng">· 4 perguntas</span></strong><span class="muted small">Medo fácil, nervosismo, tristeza e choro.</span></li>
+      <li><strong>Sintomas somáticos <span class="rng">· 6 perguntas</span></strong><span class="muted small">Dor de cabeça, apetite, sono, tremores e queixas digestivas.</span></li>
+      <li><strong>Decréscimo de energia vital <span class="rng">· 6 perguntas</span></strong><span class="muted small">Dificuldade para pensar, decidir e trabalhar; cansaço.</span></li>
+      <li><strong>Pensamentos depressivos <span class="rng">· 4 perguntas</span></strong><span class="muted small">Sentir-se inútil, perder o interesse e pensar em acabar com a vida.</span></li>
+    </ul>
+    <div class="field">
+      <label for="nome">Nome (opcional)</label>
+      <input id="nome" type="text" autocomplete="off" maxlength="80" placeholder="Aparece apenas no PDF do resultado">
+    </div>
+    <div class="field">
+      <label for="corte">Ponto de corte de referência</label>
+      <select id="corte">
+        <option value="8" selected>8 pontos ou mais (padrão: população geral e mulheres)</option>
+        <option value="6">6 pontos ou mais (homens, no estudo original)</option>
+      </select>
+    </div>
+    <p class="small muted note">Esta escala é uma triagem e não faz diagnóstico. Suas respostas ficam só nesta página e não são enviadas nem salvas.</p>
+    <div class="row"><button class="btn primary" id="start" type="button">Começar</button></div>
+  </main>
+
+  <!-- QUESTIONÁRIO -->
+  <main id="quiz" class="panel" hidden>
+    <div class="progress">
+      <div class="progress-head"><span id="count">Pergunta 1 de 20</span><span id="pct">0%</span></div>
+      <div class="bar" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="pbar"><i id="pfill" style="width:0%"></i></div>
+    </div>
+    <fieldset id="fs">
+      <p class="stem">Nos últimos 30 dias:</p>
+      <legend id="q" tabindex="-1"></legend>
+      <div class="opts" id="opts"></div>
+    </fieldset>
+    <div class="care" id="care" hidden role="note">
+      <strong>Obrigado por responder com sinceridade.</strong>
+      <span>Se você está pensando em acabar com a vida, converse hoje com alguém de confiança e procure ajuda. O CVV atende 24 horas, de graça, pelo telefone 188. Em risco imediato, ligue 192 (SAMU) ou vá ao pronto-atendimento mais próximo.</span>
+    </div>
+    <div class="nav">
+      <button class="btn" id="back" type="button">Voltar</button>
+      <button class="btn primary" id="next" type="button" disabled>Próxima</button>
+    </div>
+    <p class="small muted">Dica: use as teclas S (sim) e N (não) para responder.</p>
+  </main>
+
+  <!-- RESULTADO -->
+  <section id="result" hidden>
+    <div class="panel">
+      <p class="eyebrow">Seu resultado</p>
+      <p class="muted small" id="who"></p>
+      <div class="total">
+        <span class="big" id="score">0</span>
+        <span class="of">de 20 pontos</span>
+        <span class="pill" id="bandPill">Triagem negativa</span>
+      </div>
+      <p id="bandText"></p>
+      <div class="gauge" id="gauge" role="img"></div>
+    </div>
+
+    <div class="care" id="care17" hidden role="note">
+      <strong>Atenção à pergunta 17</strong>
+      <span>Você respondeu sim à pergunta sobre pensamentos de acabar com a vida. Isso merece atenção, qualquer que seja a pontuação total. Converse hoje com alguém de confiança e procure ajuda. O CVV atende 24 horas, de graça, pelo telefone 188. Em risco imediato, ligue 192 (SAMU) ou vá ao pronto-atendimento, ao CAPS ou à unidade de saúde mais próxima.</span>
+    </div>
+
+    <div class="panel">
+      <h2>Por dimensão</h2>
+      <div class="subs" id="subs"></div>
+      <p class="small muted note">As dimensões descrevem onde estão os sintomas (quantas perguntas tiveram resposta sim em cada grupo) e não têm ponto de corte próprio. O que define a triagem é a pontuação total.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Como ler este resultado</h2>
+      <p class="small muted note">A pontuação é o número de respostas sim, de 0 a 20. No estudo de validação em atenção primária (Gonçalves et al., 2008), o ponto de corte de 8 pontos teve sensibilidade de 86,3% e especificidade de 89,3% para transtornos mentais comuns. No estudo original (Mari &amp; Williams, 1986), usaram-se 5/6 para homens (positivo a partir de 6) e 7/8 para mulheres (positivo a partir de 8). Outros estudos brasileiros usam cortes diferentes, conforme a amostra. A escala indica suspeita de sofrimento mental e não substitui avaliação clínica.</p>
+      <p class="help">Se você estiver em sofrimento intenso, procure um profissional de saúde. No Brasil, o CVV atende 24 horas pelo telefone 188.</p>
+    </div>
+
+    <div class="panel">
+      <details>
+        <summary>Ver respostas</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th class="num">Nº</th><th>Pergunta</th><th>Dimensão</th><th class="num">Resposta</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </details>
+      <div class="row">
+        <button class="btn primary" id="pdf" type="button" hidden>Baixar PDF</button>
+        <button class="btn" id="copy" type="button">Copiar resultado</button>
+        <button class="btn" id="redo" type="button">Responder de novo</button>
+      </div>
+      <p class="small muted" id="status" role="status"></p>
+      <textarea id="fallback" hidden readonly aria-label="Resultado em texto"></textarea>
+    </div>
+
+    <p class="small muted">Referências: Harding, T. W., et al. (1980). Mental disorders in primary health care: a study of their frequency and diagnosis in four developing countries. <i>Psychological Medicine, 10</i>(2), 231–241. Mari, J. J., &amp; Williams, P. (1986). A validity study of a psychiatric screening questionnaire (SRQ-20) in primary care in the city of São Paulo. <i>British Journal of Psychiatry, 148</i>, 23–26. Gonçalves, D. M., Stein, A. T., &amp; Kapczinski, F. (2008). Avaliação de desempenho do Self-Reporting Questionnaire como instrumento de rastreamento psiquiátrico. <i>Cadernos de Saúde Pública, 24</i>(2), 380–390. Dimensões: Iacoponi, E., &amp; Mari, J. J. (1989). O resultado é informativo e não é diagnóstico nem avaliação clínica.</p>
+  </section>
+
+  <footer class="foot">
+    <p><strong>Espaço GT</strong> · Psicologia e Psicoterapia</p>
+    <p>Versão digital: Neuropsicólogo Paulo Gomes · CRP 11/13235</p>
+  </footer>
+</div>
+
+<script>
+/*DATA-START*/
+var ITEMS = [
+  "Tem dores de cabeça frequentes?",
+  "Tem falta de apetite?",
+  "Dorme mal?",
+  "Assusta-se com facilidade?",
+  "Tem tremores nas mãos?",
+  "Sente-se nervoso(a), tenso(a) ou preocupado(a)?",
+  "Tem má digestão?",
+  "Tem dificuldade de pensar com clareza?",
+  "Tem se sentido triste ultimamente?",
+  "Tem chorado mais do que de costume?",
+  "Encontra dificuldade para realizar com satisfação suas atividades diárias?",
+  "Tem dificuldade para tomar decisões?",
+  "Tem dificuldade no serviço (seu trabalho é penoso, causa sofrimento)?",
+  "Sente-se incapaz de desempenhar um papel útil em sua vida?",
+  "Tem perdido o interesse pelas coisas?",
+  "Você se sente uma pessoa inútil, sem préstimo?",
+  "Tem tido a ideia de acabar com a vida?",
+  "Sente-se cansado(a) o tempo todo?",
+  "Tem sensações desagradáveis no estômago?",
+  "Você se cansa com facilidade?"
+];
+var N = ITEMS.length;
+var SUICIDE_ITEM = 16; /* pergunta 17 */
+var DIMS = [
+  { key: "hum", name: "Humor depressivo-ansioso", items: [3, 5, 8, 9], desc: "Medo fácil, nervosismo, tristeza e choro." },
+  { key: "som", name: "Sintomas somáticos", items: [0, 1, 2, 4, 6, 18], desc: "Dor de cabeça, apetite, sono, tremores e queixas digestivas." },
+  { key: "ene", name: "Decréscimo de energia vital", items: [7, 10, 11, 12, 17, 19], desc: "Dificuldade para pensar, decidir e trabalhar; cansaço." },
+  { key: "pen", name: "Pensamentos depressivos", items: [13, 14, 15, 16], desc: "Sentir-se inútil, perder o interesse e pensar em acabar com a vida." }
+];
+function dimOf(i) { for (var d = 0; d < DIMS.length; d++) if (DIMS[d].items.indexOf(i) >= 0) return d; return -1; }
+function score(ans, cut) {
+  var sum = 0;
+  for (var i = 0; i < N; i++) sum += ans[i];
+  var dims = DIMS.map(function (d) {
+    var n = 0; d.items.forEach(function (i) { n += ans[i]; });
+    return { name: d.name, n: n, of: d.items.length, desc: d.desc };
+  });
+  return { sum: sum, positive: sum >= cut, cut: cut, dims: dims, suicide: ans[SUICIDE_ITEM] === 1, pos: (sum + 0.5) / (N + 1) };
+}
+function bandText(r) {
+  return r.positive
+    ? "Sua pontuação está no ponto de corte ou acima dele (" + r.cut + " pontos). Isso indica suspeita de sofrimento mental e recomenda avaliação por um profissional de saúde."
+    : "Sua pontuação está abaixo do ponto de corte (" + r.cut + " pontos), com poucos indícios de sofrimento mental comum nos últimos 30 dias. Se algo ainda incomoda você, vale conversar com um profissional.";
+}
+/*DATA-END*/
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ans = [];
+  function reset() { ans = []; for (var i = 0; i < N; i++) ans.push(null); }
+  reset();
+  var idx = 0, timer = null, lastText = "", lastResult = null, cut = 8;
+  var downloads = null, logoData = null;
+  var today = function () { return new Date().toLocaleDateString("pt-BR"); };
+  var CREDIT = "Versão digital: Neuropsicólogo Paulo Gomes · CRP 11/13235";
+  var YN = ["Não", "Sim"];
+
+  function show(which) {
+    ["intro", "quiz", "result"].forEach(function (id) { $(id).hidden = id !== which; });
+    document.body.setAttribute("data-screen", which);
+    window.scrollTo(0, 0);
+  }
+
+  function progress() {
+    var done = ans.filter(function (a) { return a !== null; }).length;
+    $("pct").textContent = Math.round(done / N * 100) + "%";
+    $("pfill").style.width = (done / N * 100) + "%";
+    $("pbar").setAttribute("aria-valuenow", done);
+  }
+
+  function careState() { $("care").hidden = !(idx === SUICIDE_ITEM && ans[idx] === 1); }
+
+  function render() {
+    $("count").textContent = "Pergunta " + (idx + 1) + " de " + N;
+    progress();
+    $("q").textContent = ITEMS[idx];
+    var box = $("opts");
+    box.textContent = "";
+    [1, 0].forEach(function (v) {
+      var w = document.createElement("div"); w.className = "opt";
+      var inp = document.createElement("input");
+      inp.type = "radio"; inp.name = "resp"; inp.id = "o" + v; inp.value = v;
+      if (ans[idx] === v) inp.checked = true;
+      inp.addEventListener("change", function () { choose(v); });
+      var l = document.createElement("label"); l.htmlFor = inp.id;
+      var s = document.createElement("span"); s.className = "n"; s.textContent = v === 1 ? "S" : "N";
+      var t = document.createElement("span"); t.textContent = YN[v];
+      l.appendChild(s); l.appendChild(t);
+      w.appendChild(inp); w.appendChild(l); box.appendChild(w);
+    });
+    $("back").disabled = idx === 0;
+    $("next").textContent = idx === N - 1 ? "Ver resultado" : "Próxima";
+    $("next").disabled = ans[idx] === null;
+    careState();
+    $("q").focus({ preventScroll: true });
+  }
+
+  function choose(v) {
+    ans[idx] = v;
+    $("next").disabled = false;
+    progress();
+    careState();
+    clearTimeout(timer);
+    // na pergunta 17, uma resposta sim não avança sozinha, para dar tempo de ler o aviso
+    if (idx < N - 1 && !(idx === SUICIDE_ITEM && v === 1)) {
+      var at = idx;
+      timer = setTimeout(function () { if (idx === at) { idx++; render(); } }, 240);
+    }
+  }
+
+  function next() {
+    if (ans[idx] === null) return;
+    clearTimeout(timer);
+    if (idx < N - 1) { idx++; render(); } else { showResult(); }
+  }
+
+  function showResult() {
+    var r = score(ans, cut);
+    var nome = $("nome").value.trim();
+    lastResult = { r: r, nome: nome, data: today(), ans: ans.slice() };
+    $("who").textContent = (nome ? nome + " · " : "") + lastResult.data;
+    $("score").textContent = r.sum;
+    $("bandPill").textContent = r.positive ? "Triagem positiva" : "Triagem negativa";
+    $("bandText").textContent = bandText(r);
+    $("care17").hidden = !r.suicide;
+
+    var g = $("gauge"); g.textContent = "";
+    g.setAttribute("aria-label", "Pontuação " + r.sum + " de 20; ponto de corte " + cut + "; triagem " + (r.positive ? "positiva" : "negativa"));
+    var pin = document.createElement("div"); pin.className = "pin"; pin.textContent = r.sum;
+    pin.style.left = "clamp(14px, " + (r.pos * 100) + "%, calc(100% - 14px))";
+    var segs = document.createElement("div"); segs.className = "segs";
+    [
+      { name: "Abaixo do corte", lo: 0, hi: cut - 1, cells: cut, col: "var(--z1)", on: !r.positive },
+      { name: "Corte ou acima", lo: cut, hi: N, cells: N + 1 - cut, col: "var(--z3)", on: r.positive }
+    ].forEach(function (b) {
+      var s = document.createElement("div"); s.className = "seg" + (b.on ? " on" : "");
+      s.style.flex = b.cells + " 1 0";
+      var bar = document.createElement("i"); bar.style.background = b.col;
+      var lab = document.createElement("span");
+      var nm = document.createElement("b"); nm.textContent = b.name;
+      lab.appendChild(nm); lab.appendChild(document.createTextNode(b.lo + " a " + b.hi));
+      s.appendChild(bar); s.appendChild(lab); segs.appendChild(s);
+    });
+    g.appendChild(pin); g.appendChild(segs);
+
+    var subs = $("subs"); subs.textContent = "";
+    r.dims.forEach(function (d) {
+      var el = document.createElement("div"); el.className = "sub";
+      var head = document.createElement("div"); head.className = "sub-head";
+      var h = document.createElement("h3"); h.textContent = d.name;
+      var val = document.createElement("span"); val.className = "sub-val"; val.textContent = d.n + " de " + d.of;
+      head.appendChild(h); head.appendChild(val);
+      var tr = document.createElement("div"); tr.className = "track";
+      tr.setAttribute("role", "img"); tr.setAttribute("aria-label", d.name + ": " + d.n + " de " + d.of + " respostas sim");
+      var f = document.createElement("i"); f.style.width = (d.n / d.of * 100) + "%";
+      tr.appendChild(f);
+      var p = document.createElement("p"); p.className = "small muted"; p.textContent = d.desc;
+      el.appendChild(head); el.appendChild(tr); el.appendChild(p);
+      subs.appendChild(el);
+    });
+
+    var rows = $("rows"); rows.textContent = "";
+    ITEMS.forEach(function (t, i) {
+      var tr = document.createElement("tr");
+      if (ans[i] === 1) tr.className = "yes";
+      [String(i + 1), t, DIMS[dimOf(i)].name, YN[ans[i]]].forEach(function (c, j) {
+        var td = document.createElement("td");
+        if (j === 0 || j === 3) td.className = "num";
+        td.textContent = c; tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    });
+
+    lastText = "Escala SRQ-20\n" + CREDIT + "\n" + (nome ? nome + " · " : "") + lastResult.data +
+      "\nPontuação: " + r.sum + " de 20 (ponto de corte: " + cut + " pontos) · triagem " + (r.positive ? "positiva" : "negativa") + "\n" +
+      r.dims.map(function (d) { return d.name + ": " + d.n + " de " + d.of; }).join("\n") +
+      (r.suicide ? "\nAtenção: resposta sim à pergunta 17 (pensamentos de acabar com a vida). Recomenda-se avaliação profissional." : "");
+    $("status").textContent = "";
+    $("fallback").hidden = true;
+    refreshPdf();
+    show("result");
+  }
+
+  function copy() {
+    var done = function () { $("status").textContent = "Resultado copiado."; };
+    var fail = function () {
+      var ta = $("fallback"); ta.value = lastText; ta.hidden = false; ta.focus(); ta.select();
+      $("status").textContent = "Não foi possível copiar sozinho. O texto está selecionado: use Ctrl+C ou o menu de copiar.";
+    };
+    try { navigator.clipboard.writeText(lastText).then(done, fail); } catch (e) { fail(); }
+  }
+
+  /* ---------- PDF ---------- */
+  // Dentro do claude.ai o arquivo sai pelo recurso "downloads"; em um site próprio, o jsPDF salva direto.
+  var HAS_CLAUDE = !!(window.claude && window.claude.use);
+  function refreshPdf() { $("pdf").hidden = !(window.jspdf && window.jspdf.jsPDF && (downloads || !HAS_CLAUDE)); }
+
+  function buildPdf(res) {
+    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+    var PW = 210, M = 16, CW = PW - 2 * M, BOTTOM = 280;
+    var TEAL = [15, 122, 146], INK = [20, 32, 42], MUTED = [85, 98, 111], LINE = [216, 224, 230],
+        SOFT = [221, 240, 245], BAND = [30, 34, 43], TRACK = [225, 232, 237],
+        Z1 = [207, 233, 240], Z3 = [63, 160, 184], WARN = [180, 71, 42], WARNSOFT = [252, 235, 228];
+    var r = res.r, y;
+
+    function color(c) { doc.setTextColor(c[0], c[1], c[2]); }
+    function fill(c) { doc.setFillColor(c[0], c[1], c[2]); }
+    function ensure(need) { if (y + need > BOTTOM) { doc.addPage(); y = 20; } }
+
+    // faixa de marca
+    fill(BAND); doc.rect(0, 0, PW, 40, "F");
+    if (logoData) { var lh = 40, lw = lh * 1400 / 600; doc.addImage(logoData, "JPEG", (PW - lw) / 2, 0, lw, lh); }
+    fill(TEAL); doc.rect(0, 40, PW, 1.2, "F");
+
+    y = 52;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); color(TEAL);
+    doc.text("SELF-REPORTING QUESTIONNAIRE \u00B7 SRQ-20", M, y);
+    y += 8;
+    doc.setFontSize(19); color(INK);
+    doc.text("Escala SRQ-20", M, y);
+    y += 7;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10); color(MUTED);
+    doc.text((res.nome ? "Nome: " + res.nome + "   \u00B7   " : "") + "Data: " + res.data, M, y);
+    y += 9;
+
+    // pontuação
+    var tl = doc.splitTextToSize(bandText(r), CW - 62);
+    var bh = Math.max(34, 20 + tl.length * 4.6);
+    fill(SOFT); doc.roundedRect(M, y, CW, bh, 2.5, 2.5, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(38); color(TEAL);
+    doc.text(String(r.sum), M + 9, y + 23);
+    doc.setFontSize(10); color(MUTED);
+    doc.text("de 20 pontos", M + 9, y + 29.5);
+    doc.setFontSize(12); color(INK);
+    doc.text(r.positive ? "Triagem positiva" : "Triagem negativa", M + 54, y + 10);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
+    doc.text(tl, M + 54, y + 17);
+    y += bh + 6;
+
+    // alerta da pergunta 17
+    if (r.suicide) {
+      var al = doc.splitTextToSize("Resposta sim à pergunta 17 (pensamentos de acabar com a vida). Recomenda-se avaliação profissional de risco, qualquer que seja a pontuação total. Apoio: CVV, 188 (24 horas); SAMU, 192.", CW - 10);
+      var ah = al.length * 4.4 + 9;
+      fill(WARNSOFT); doc.roundedRect(M, y, CW, ah, 2, 2, "F");
+      fill(WARN); doc.rect(M, y, 1.6, ah, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); color(WARN);
+      doc.text("Atenção", M + 6, y + 5.5);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); color(INK);
+      doc.text(al, M + 6, y + 10.5);
+      y += ah + 6;
+    }
+
+    // faixa em relação ao corte
+    ensure(40);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); color(INK);
+    doc.text("Pontuação e ponto de corte (" + r.cut + " pontos)", M, y);
+    y += 16;
+    var gap = 1.2, barY = y;
+    var segs = [
+      { name: "Abaixo do corte", lo: 0, hi: r.cut - 1, cells: r.cut, col: Z1, on: !r.positive },
+      { name: "Corte ou acima", lo: r.cut, hi: N, cells: N + 1 - r.cut, col: Z3, on: r.positive }
+    ];
+    var gx = M;
+    segs.forEach(function (b) {
+      var w = CW * b.cells / (N + 1) - gap;
+      fill(b.col); doc.roundedRect(gx, barY, w, 4.5, 1, 1, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); color(b.on ? TEAL : INK);
+      doc.text(b.name, gx + w / 2, barY + 9.5, { align: "center" });
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8); color(MUTED);
+      doc.text(b.lo + " a " + b.hi, gx + w / 2, barY + 13.5, { align: "center" });
+      gx += w + gap;
+    });
+    var px = M + CW * r.pos;
+    fill(INK); doc.circle(px, barY - 6.2, 3.7, "F");
+    doc.triangle(px - 1.8, barY - 3, px + 1.8, barY - 3, px, barY - 0.4, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(255, 255, 255);
+    doc.text(String(r.sum), px, barY - 5.1, { align: "center" });
+    y = barY + 22;
+
+    // dimensões
+    ensure(60);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); color(INK);
+    doc.text("Resultado por dimensão", M, y);
+    y += 8;
+    r.dims.forEach(function (d) {
+      ensure(18);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); color(INK);
+      doc.text(d.name, M, y);
+      doc.setFont("helvetica", "normal"); color(TEAL);
+      doc.text(d.n + " de " + d.of + " respostas sim", M + CW, y, { align: "right" });
+      fill(TRACK); doc.roundedRect(M, y + 3, CW, 3, 1.5, 1.5, "F");
+      if (d.n > 0) { fill(TEAL); doc.roundedRect(M, y + 3, Math.max(3, d.n / d.of * CW), 3, 1.5, 1.5, "F"); }
+      doc.setFontSize(8.5); color(MUTED);
+      doc.text(d.desc, M, y + 11.5);
+      y += 18;
+    });
+    doc.setFontSize(8); color(MUTED);
+    var dn = doc.splitTextToSize("As dimensões descrevem onde estão os sintomas e não têm ponto de corte próprio. A triagem depende da pontuação total.", CW);
+    doc.text(dn, M, y);
+    y += dn.length * 3.7 + 9;
+
+    // respostas
+    ensure(50);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); color(INK);
+    doc.text("Respostas por pergunta (últimos 30 dias)", M, y);
+    y += 7;
+    function thead() {
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); color(MUTED);
+      doc.text("Nº", M, y); doc.text("PERGUNTA", M + 9, y); doc.text("DIMENSÃO", M + 118, y);
+      doc.text("RESPOSTA", M + CW, y, { align: "right" });
+      doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.3);
+      doc.line(M, y + 1.8, M + CW, y + 1.8);
+      y += 6;
+    }
+    thead();
+    ITEMS.forEach(function (t, i) {
+      var yes = res.ans[i] === 1;
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8.5);
+      var tx = doc.splitTextToSize(t, 104);
+      var dm = doc.splitTextToSize(DIMS[dimOf(i)].name, 38);
+      var rh = Math.max(tx.length, dm.length) * 3.7 + 2.9;
+      if (y + rh > BOTTOM) { doc.addPage(); y = 20; thead(); }
+      doc.setFont("helvetica", yes ? "bold" : "normal"); doc.setFontSize(8.5); color(INK);
+      doc.text(String(i + 1), M, y);
+      doc.text(tx, M + 9, y);
+      doc.setFont("helvetica", "normal"); color(MUTED); doc.text(dm, M + 118, y);
+      doc.setFont("helvetica", yes ? "bold" : "normal"); color(i === SUICIDE_ITEM && yes ? WARN : INK);
+      doc.text(YN[res.ans[i]], M + CW, y, { align: "right" });
+      doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.2);
+      doc.line(M, y + rh - 2.4, M + CW, y + rh - 2.4);
+      y += rh;
+    });
+    y += 5;
+
+    // notas
+    var notes = [
+      "A pontuação é o número de respostas sim (0 a 20). Ponto de corte usado neste relatório: " + r.cut + " pontos (positivo a partir de " + r.cut + "). Na validação em atenção primária (Gonçalves et al., 2008), o corte de 8 pontos teve sensibilidade de 86,3% e especificidade de 89,3% para transtornos mentais comuns. No estudo original (Mari & Williams, 1986), usaram-se 5/6 para homens (positivo a partir de 6) e 7/8 para mulheres (positivo a partir de 8); outros estudos brasileiros usam cortes diferentes, conforme a amostra.",
+      "Referências: Harding, T. W., et al. (1980). Psychological Medicine, 10(2), 231\u2013241. Mari, J. J., & Williams, P. (1986). British Journal of Psychiatry, 148, 23\u201326. Gonçalves, D. M., Stein, A. T., & Kapczinski, F. (2008). Cadernos de Saúde Pública, 24(2), 380\u2013390. Dimensões: Iacoponi, E., & Mari, J. J. (1989).",
+      "Este resultado é uma triagem de sintomas e não constitui diagnóstico nem avaliação psicológica. A interpretação clínica cabe a profissional habilitado. Em caso de sofrimento intenso, procure um profissional de saúde; no Brasil, o CVV atende 24 horas pelo 188."
+    ];
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); color(MUTED);
+    notes.forEach(function (n) {
+      var ls = doc.splitTextToSize(n, CW);
+      ensure(ls.length * 3.4 + 2.5);
+      doc.text(ls, M, y);
+      y += ls.length * 3.4 + 2.5;
+    });
+
+    // rodapé em todas as páginas
+    var pages = doc.getNumberOfPages();
+    for (var p = 1; p <= pages; p++) {
+      doc.setPage(p);
+      doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.3);
+      doc.line(M, 286, M + CW, 286);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); color(MUTED);
+      doc.text("Espaço GT \u00B7 Psicologia e Psicoterapia   |   " + CREDIT, M, 290.5);
+      doc.text("Página " + p + " de " + pages, M + CW, 290.5, { align: "right" });
+    }
+    return doc;
+  }
+
+  function savePdf() {
+    if (!lastResult || (HAS_CLAUDE && !downloads)) return;
+    var st = $("status");
+    var doc;
+    try { doc = buildPdf(lastResult); } catch (e) { st.textContent = "Não foi possível montar o PDF. Use \u201CCopiar resultado\u201D."; return; }
+    var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var name = "SRQ20-resultado-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".pdf";
+    if (!HAS_CLAUDE) {
+      try { doc.save(name); st.textContent = "PDF gerado."; } catch (e) { st.textContent = "Não foi possível gerar o PDF. Use \u201CCopiar resultado\u201D."; }
+      return;
+    }
+    downloads.save({ filename: name, data: doc.output("arraybuffer") }).then(function () {
+      st.textContent = "PDF salvo.";
+    }, function (err) {
+      var c = err && err.code;
+      if (c === "declined") st.textContent = "Download cancelado.";
+      else if (c === "rate_limited") st.textContent = "Aguarde um instante e tente baixar de novo.";
+      else if (c === "host_unavailable") st.textContent = "Este aplicativo não salva arquivos. Abra a página em um navegador ou em um computador para baixar o PDF.";
+      else st.textContent = "Não foi possível salvar o PDF aqui. Use \u201CCopiar resultado\u201D.";
+    });
+  }
+
+  // logo para o PDF e capacidade de download (ambos opcionais)
+  try {
+    fetch("logo-banner.jpg").then(function (r) { return r.blob(); }).then(function (b) {
+      var fr = new FileReader(); fr.onload = function () { logoData = fr.result; }; fr.readAsDataURL(b);
+    }).catch(function () {});
+  } catch (e) {}
+  try {
+    if (window.claude && window.claude.use) {
+      window.claude.use("downloads").then(function (d) { downloads = d; refreshPdf(); }, function () {});
+    }
+  } catch (e) {}
+
+  $("start").addEventListener("click", function () { cut = parseInt($("corte").value, 10) || 8; idx = 0; show("quiz"); render(); });
+  $("back").addEventListener("click", function () { clearTimeout(timer); if (idx > 0) { idx--; render(); } });
+  $("next").addEventListener("click", next);
+  $("copy").addEventListener("click", copy);
+  $("pdf").addEventListener("click", savePdf);
+  $("redo").addEventListener("click", function () { reset(); idx = 0; show("intro"); });
+  document.addEventListener("keydown", function (e) {
+    if ($("quiz").hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key.toLowerCase(), v = (k === "s" || k === "1") ? 1 : ((k === "n" || k === "0") ? 0 : null);
+    if (v !== null) { var inp = $("o" + v); if (inp) { inp.checked = true; choose(v); } }
+  });
+  document.body.setAttribute("data-screen", "intro");
+})();
+</script>
+
+</body></html>
