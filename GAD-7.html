@@ -1,0 +1,600 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Escala GAD-7</title>
+<meta name="claude:search" content="Questionário em português com 7 perguntas sobre ansiedade nas últimas 2 semanas (GAD-7, Generalized Anxiety Disorder 7), na versão do Espaço GT Psicologia e Psicoterapia. Quem responde marca a frequência de cada sintoma de 0 a 3 e recebe a pontuação de 0 a 21 com a faixa mínima, leve, moderada ou grave. Permite baixar o resultado em PDF. Também chamada de escala de ansiedade generalizada ou teste de ansiedade GAD-7.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Layout: faixa de marca em azul-ardósia no topo (logo do Espaço GT), depois uma coluna estreita com uma tela por vez: início, pergunta a pergunta, resultado. Acento em verde-azulado, tirado da logo; a gravidade usa uma rampa do mesmo matiz. */
+  :root {
+    --bg: #F1F5F7;
+    --surface: #FFFFFF;
+    --fg: #14202A;
+    --muted: #55626F;
+    --line: #D8E0E6;
+    --accent: #0F7A92;
+    --accent-soft: #DDF0F5;
+    --on-accent: #FFFFFF;
+    --track: #E1E8ED;
+    --band: #1E222B;
+    --z1: #CFE9F0; --z2: #8CCADA; --z3: #3FA0B8; --z4: #0C5E73;
+    --font-display: "Figtree", "Segoe UI", "Helvetica Neue", sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12151C; --surface: #1A1F2A; --fg: #EAF0F4; --muted: #9BA7B4; --line: #2B3341;
+      --accent: #4FC0D8; --accent-soft: #16313B; --on-accent: #06222B; --track: #2A3140;
+      --z1: #213E4A; --z2: #2B6577; --z3: #3B93AB; --z4: #6FD3EA;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12151C; --surface: #1A1F2A; --fg: #EAF0F4; --muted: #9BA7B4; --line: #2B3341;
+    --accent: #4FC0D8; --accent-soft: #16313B; --on-accent: #06222B; --track: #2A3140;
+    --z1: #213E4A; --z2: #2B6577; --z3: #3B93AB; --z4: #6FD3EA;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    padding: 0 0 56px;
+  }
+
+  /* Faixa de marca */
+  .brand { background: var(--band); border-bottom: 3px solid var(--accent); display: flex; justify-content: center; overflow: hidden; height: 196px; transition: height 0.25s ease; }
+  .brand img { flex: none; height: 100%; width: auto; max-width: none; display: block; }
+  body:not([data-screen="intro"]) .brand { height: 118px; }
+
+  .wrap {
+    max-width: 680px; margin-inline: auto; display: grid; gap: 20px; min-width: 0;
+    padding-block: 24px 0;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
+  .muted { color: var(--muted); }
+  .small { font-size: 13.5px; }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 18px; min-width: 0; }
+  @media (max-width: 440px) { .panel { padding: 18px; } }
+
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .btn { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 10px; padding: 11px 18px; font-weight: 600; min-height: 46px; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn.primary:hover { filter: brightness(1.07); }
+  .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* Início */
+  .byline { display: grid; gap: 2px; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 14px; }
+  .byline strong { font-weight: 600; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; margin: 0; list-style: none; }
+  .facts li { font-size: 14px; color: var(--muted); }
+  .facts b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  .dims { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .dims li { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+  .dims strong { font-weight: 600; }
+  .dims .rng { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-weight: 600; font-size: 14px; }
+  .field input { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; min-height: 46px; width: 100%; }
+  .field input::placeholder { color: var(--muted); opacity: 0.8; }
+
+  /* Questionário */
+  .progress { display: grid; gap: 8px; }
+  .progress-head { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar { height: 6px; background: var(--track); border-radius: 99px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.25s ease; }
+  .stem { font-size: 14px; color: var(--muted); }
+  .stem.final { color: var(--accent); font-weight: 600; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 14px; }
+  legend { padding: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 4.6vw, 1.5rem); line-height: 1.3; text-wrap: pretty; margin-bottom: 18px; }
+  legend:focus { outline: none; }
+  .opts { display: grid; gap: 8px; }
+  .opt { position: relative; }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt label { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 52px; cursor: pointer; background: var(--surface); }
+  .opt label:hover { border-color: var(--accent); }
+  .opt .n { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .opt input:checked + label { border-color: var(--accent); background: var(--accent-soft); }
+  .opt input:checked + label .n { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .opt input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .nav { display: flex; justify-content: space-between; gap: 10px; }
+
+  /* Resultado */
+  #result { display: grid; gap: 20px; }
+  .total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+  .big { font-family: var(--font-display); font-weight: 700; font-size: clamp(3.4rem, 16vw, 5rem); line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .of { font-size: 1.25rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+  .gauge { position: relative; padding-top: 34px; }
+  .segs { display: flex; gap: 3px; }
+  .seg { min-width: 0; display: grid; gap: 6px; }
+  .seg > i { display: block; height: 12px; border-radius: 4px; }
+  .seg span { font-size: 12px; line-height: 1.3; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .seg b { display: block; color: var(--fg); font-weight: 600; }
+  .seg.on b { color: var(--accent); }
+  .pin { position: absolute; top: 0; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: var(--fg); color: var(--surface); border: 2px solid var(--surface); display: grid; place-items: center; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pin::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg); border-bottom: 0; }
+  details { border-top: 1px solid var(--line); padding-top: 14px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 420px; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 0; padding-left: 10px; }
+  textarea { width: 100%; min-height: 150px; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .note { border-left: 3px solid var(--line); padding-left: 12px; }
+  .help { padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); font-size: 14px; }
+  #status { min-height: 1.2em; }
+
+  /* Rodapé */
+  .foot { display: grid; gap: 2px; text-align: center; font-size: 13px; color: var(--muted); padding-top: 8px; }
+  .foot strong { color: var(--fg); font-weight: 600; }
+  body[data-screen="intro"] .foot { display: none; }
+
+  @media (prefers-reduced-motion: reduce) { .bar > i, .brand { transition: none; } }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<header class="brand"><img src="logo-banner.jpg" alt="Espaço GT – Psicologia e Psicoterapia" width="1400" height="600"></header>
+
+<div class="wrap">
+  <!-- INÍCIO -->
+  <main id="intro" class="panel">
+    <div style="display:grid;gap:8px">
+      <p class="eyebrow">Generalized Anxiety Disorder · GAD-7</p>
+      <h1>Escala GAD-7</h1>
+      <p class="muted">Rastreio de sintomas de ansiedade nas últimas duas semanas.</p>
+    </div>
+    <div class="byline">
+      <span>Versão digital</span>
+      <strong>Neuropsicólogo Paulo Gomes · CRP 11/13235</strong>
+    </div>
+    <p>Sete perguntas sobre nervosismo, preocupação, relaxamento, agitação, irritação e medo. Para cada uma, você diz com que frequência o problema incomodou você nas últimas 2 semanas. Uma oitava pergunta, no fim, pergunta quanto isso atrapalhou o seu dia a dia.</p>
+    <ul class="facts">
+      <li><b>7</b> perguntas + 1 final</li>
+      <li><b>0 a 3</b> de nenhuma vez a quase todos os dias</li>
+      <li><b>~2</b> minutos</li>
+    </ul>
+    <ul class="dims">
+      <li><strong>Mínima <span class="rng">· 0 a 4 pontos</span></strong><span class="muted small">Poucos ou nenhum sintoma de ansiedade.</span></li>
+      <li><strong>Leve <span class="rng">· 5 a 9 pontos</span></strong><span class="muted small">Sintomas leves.</span></li>
+      <li><strong>Moderada <span class="rng">· 10 a 14 pontos</span></strong><span class="muted small">Sintomas moderados, que pedem avaliação clínica.</span></li>
+      <li><strong>Grave <span class="rng">· 15 a 21 pontos</span></strong><span class="muted small">Sintomas graves, que pedem avaliação de um profissional.</span></li>
+    </ul>
+    <div class="field">
+      <label for="nome">Nome (opcional)</label>
+      <input id="nome" type="text" autocomplete="off" maxlength="80" placeholder="Aparece apenas no PDF do resultado">
+    </div>
+    <p class="small muted note">Esta escala é uma triagem e não faz diagnóstico. Responda pelo que aconteceu nas últimas duas semanas. Suas respostas ficam só nesta página e não são enviadas nem salvas.</p>
+    <div class="row"><button class="btn primary" id="start" type="button">Começar</button></div>
+  </main>
+
+  <!-- QUESTIONÁRIO -->
+  <main id="quiz" class="panel" hidden>
+    <div class="progress">
+      <div class="progress-head"><span id="count">Pergunta 1 de 8</span><span id="pct">0%</span></div>
+      <div class="bar" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="pbar"><i id="pfill" style="width:0%"></i></div>
+    </div>
+    <fieldset id="fs">
+      <p class="stem" id="stem"></p>
+      <legend id="q" tabindex="-1"></legend>
+      <div class="opts" id="opts"></div>
+    </fieldset>
+    <div class="nav">
+      <button class="btn" id="back" type="button">Voltar</button>
+      <button class="btn primary" id="next" type="button" disabled>Próxima</button>
+    </div>
+    <p class="small muted">Dica: use as teclas 0 a 3 para responder.</p>
+  </main>
+
+  <!-- RESULTADO -->
+  <section id="result" hidden>
+    <div class="panel">
+      <p class="eyebrow">Seu resultado</p>
+      <p class="muted small" id="who"></p>
+      <div class="total">
+        <span class="big" id="score">0</span>
+        <span class="of">de 21 pontos</span>
+        <span class="pill" id="bandPill">Mínima</span>
+      </div>
+      <p id="bandText"></p>
+      <div class="gauge" id="gauge" role="img"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Como ler este resultado</h2>
+      <p id="funcLine"></p>
+      <p class="small muted note">A pontuação é a soma das sete primeiras perguntas (0 a 21). A oitava pergunta, sobre a dificuldade no dia a dia, não entra na soma. O ponto de corte mais usado é 10 pontos (89% de sensibilidade e 82% de especificidade para transtorno de ansiedade generalizada no estudo original); alguns autores sugerem 8 pontos para ampliar a sensibilidade. A escala indica sintomas e não substitui avaliação clínica.</p>
+      <p class="help">Se você estiver em sofrimento intenso, procure um profissional de saúde. No Brasil, o CVV atende 24 horas pelo telefone 188.</p>
+    </div>
+
+    <div class="panel">
+      <details>
+        <summary>Ver respostas</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th class="num">Nº</th><th>Problema</th><th>Resposta</th><th class="num">Pontos</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </details>
+      <div class="row">
+        <button class="btn primary" id="pdf" type="button" hidden>Baixar PDF</button>
+        <button class="btn" id="copy" type="button">Copiar resultado</button>
+        <button class="btn" id="redo" type="button">Responder de novo</button>
+      </div>
+      <p class="small muted" id="status" role="status"></p>
+      <textarea id="fallback" hidden readonly aria-label="Resultado em texto"></textarea>
+    </div>
+
+    <p class="small muted">Referências: Spitzer, R. L., Kroenke, K., Williams, J. B. W., &amp; Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: the GAD-7. <i>Archives of Internal Medicine, 166</i>(10), 1092–1097. Versão em português do Brasil: Moreno, A. L., et al. (2016). Factor structure, reliability, and item parameters of the Brazilian-Portuguese version of the GAD-7 questionnaire. <i>Temas em Psicologia, 24</i>(1). O resultado é informativo e não é diagnóstico nem avaliação clínica.</p>
+  </section>
+
+  <footer class="foot">
+    <p><strong>Espaço GT</strong> · Psicologia e Psicoterapia</p>
+    <p>Versão digital: Neuropsicólogo Paulo Gomes · CRP 11/13235</p>
+  </footer>
+</div>
+
+<script>
+/*DATA-START*/
+var ITEMS = [
+  "Sentir-se nervoso(a), ansioso(a) ou muito tenso(a)",
+  "Não ser capaz de impedir ou de controlar as preocupações",
+  "Preocupar-se muito com diversas coisas",
+  "Dificuldade para relaxar",
+  "Ficar tão agitado(a) que se torna difícil permanecer sentado(a)",
+  "Ficar facilmente aborrecido(a) ou irritado(a)",
+  "Sentir medo como se algo horrível fosse acontecer"
+];
+var STEM = "Durante as últimas 2 semanas, com que frequência você foi incomodado(a) pelos problemas abaixo?";
+var FREQ = ["Nenhuma vez", "Vários dias", "Mais da metade dos dias", "Quase todos os dias"];
+var FUNC_Q = "Se você marcou algum dos problemas acima, que grau de dificuldade eles causaram para você trabalhar, cuidar das coisas em casa ou se relacionar com as pessoas?";
+var FUNC = ["Nenhuma dificuldade", "Alguma dificuldade", "Muita dificuldade", "Extrema dificuldade"];
+var TOTAL_Q = ITEMS.length + 1;
+var BANDS = [
+  { name: "Mínima",   lo: 0,  hi: 4,  cells: 5, text: "Poucos ou nenhum sintoma de ansiedade nas últimas duas semanas." },
+  { name: "Leve",     lo: 5,  hi: 9,  cells: 5, text: "Sintomas leves de ansiedade nas últimas duas semanas. Vale observar como eles evoluem." },
+  { name: "Moderada", lo: 10, hi: 14, cells: 5, text: "Sintomas moderados de ansiedade. A partir de 10 pontos, recomenda-se uma avaliação clínica mais detalhada." },
+  { name: "Grave",    lo: 15, hi: 21, cells: 7, text: "Sintomas graves de ansiedade. Recomenda-se procurar a avaliação de um profissional de saúde mental." }
+];
+function bandIndex(s) { return s <= 4 ? 0 : (s <= 9 ? 1 : (s <= 14 ? 2 : 3)); }
+function score(ans) {
+  var sum = 0;
+  for (var i = 0; i < ITEMS.length; i++) sum += ans[i];
+  var b = bandIndex(sum);
+  return { sum: sum, band: b, bandName: BANDS[b].name, pos: (sum + 0.5) / 22 };
+}
+/*DATA-END*/
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ans = [];
+  function reset() { ans = []; for (var i = 0; i < TOTAL_Q; i++) ans.push(null); }
+  reset();
+  var idx = 0, timer = null, lastText = "", lastResult = null;
+  var downloads = null, logoData = null;
+  var today = function () { return new Date().toLocaleDateString("pt-BR"); };
+  var CREDIT = "Versão digital: Neuropsicólogo Paulo Gomes · CRP 11/13235";
+
+  function show(which) {
+    ["intro", "quiz", "result"].forEach(function (id) { $(id).hidden = id !== which; });
+    document.body.setAttribute("data-screen", which);
+    window.scrollTo(0, 0);
+  }
+
+  function progress() {
+    var done = ans.filter(function (a) { return a !== null; }).length;
+    $("pct").textContent = Math.round(done / TOTAL_Q * 100) + "%";
+    $("pfill").style.width = (done / TOTAL_Q * 100) + "%";
+    $("pbar").setAttribute("aria-valuenow", done);
+  }
+
+  function render() {
+    var isFinal = idx === TOTAL_Q - 1;
+    $("count").textContent = "Pergunta " + (idx + 1) + " de " + TOTAL_Q;
+    progress();
+    var st = $("stem");
+    st.textContent = isFinal ? "Pergunta final · não entra na pontuação" : STEM;
+    st.className = "stem" + (isFinal ? " final" : "");
+    $("q").textContent = isFinal ? FUNC_Q : ITEMS[idx];
+    var labels = isFinal ? FUNC : FREQ;
+    var box = $("opts");
+    box.textContent = "";
+    labels.forEach(function (lab, v) {
+      var w = document.createElement("div"); w.className = "opt";
+      var inp = document.createElement("input");
+      inp.type = "radio"; inp.name = "resp"; inp.id = "o" + v; inp.value = v;
+      if (ans[idx] === v) inp.checked = true;
+      inp.addEventListener("change", function () { choose(v); });
+      var l = document.createElement("label"); l.htmlFor = inp.id;
+      var s = document.createElement("span"); s.className = "n"; s.textContent = v;
+      var t = document.createElement("span"); t.textContent = lab;
+      l.appendChild(s); l.appendChild(t);
+      w.appendChild(inp); w.appendChild(l); box.appendChild(w);
+    });
+    $("back").disabled = idx === 0;
+    $("next").textContent = isFinal ? "Ver resultado" : "Próxima";
+    $("next").disabled = ans[idx] === null;
+    $("q").focus({ preventScroll: true });
+  }
+
+  function choose(v) {
+    ans[idx] = v;
+    $("next").disabled = false;
+    progress();
+    clearTimeout(timer);
+    if (idx < TOTAL_Q - 1) {
+      var at = idx;
+      timer = setTimeout(function () { if (idx === at) { idx++; render(); } }, 240);
+    }
+  }
+
+  function next() {
+    if (ans[idx] === null) return;
+    clearTimeout(timer);
+    if (idx < TOTAL_Q - 1) { idx++; render(); } else { showResult(); }
+  }
+
+  function showResult() {
+    var r = score(ans);
+    var nome = $("nome").value.trim();
+    var func = ans[TOTAL_Q - 1];
+    lastResult = { r: r, nome: nome, data: today(), ans: ans.slice() };
+    $("who").textContent = (nome ? nome + " · " : "") + lastResult.data;
+    $("score").textContent = r.sum;
+    $("bandPill").textContent = "Ansiedade " + r.bandName.toLowerCase();
+    $("bandText").textContent = BANDS[r.band].text;
+    $("funcLine").textContent = "Dificuldade no dia a dia (não pontuada): " + FUNC[func].toLowerCase() + ".";
+
+    var g = $("gauge"); g.textContent = "";
+    g.setAttribute("aria-label", "Pontuação " + r.sum + " de 21, faixa " + r.bandName.toLowerCase());
+    var pin = document.createElement("div"); pin.className = "pin"; pin.textContent = r.sum;
+    pin.style.left = "clamp(14px, " + (r.pos * 100) + "%, calc(100% - 14px))";
+    var segs = document.createElement("div"); segs.className = "segs";
+    BANDS.forEach(function (b, i) {
+      var s = document.createElement("div"); s.className = "seg" + (i === r.band ? " on" : "");
+      s.style.flex = b.cells + " 1 0";
+      var bar = document.createElement("i"); bar.style.background = "var(--z" + (i + 1) + ")";
+      var lab = document.createElement("span");
+      var nm = document.createElement("b"); nm.textContent = b.name;
+      lab.appendChild(nm); lab.appendChild(document.createTextNode(b.lo + " a " + b.hi));
+      s.appendChild(bar); s.appendChild(lab); segs.appendChild(s);
+    });
+    g.appendChild(pin); g.appendChild(segs);
+
+    var rows = $("rows"); rows.textContent = "";
+    ITEMS.forEach(function (t, i) {
+      var tr = document.createElement("tr");
+      [String(i + 1), t, FREQ[ans[i]], String(ans[i])].forEach(function (c, j) {
+        var td = document.createElement("td");
+        if (j === 0 || j === 3) td.className = "num";
+        td.textContent = c; tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    });
+    var tr8 = document.createElement("tr");
+    ["8", "Dificuldade no dia a dia (não pontuada)", FUNC[func], "\u2013"].forEach(function (c, j) {
+      var td = document.createElement("td");
+      if (j === 0 || j === 3) td.className = "num";
+      td.textContent = c; tr8.appendChild(td);
+    });
+    rows.appendChild(tr8);
+
+    lastText = "Escala GAD-7\n" + CREDIT + "\n" + (nome ? nome + " · " : "") + lastResult.data +
+      "\nPontuação: " + r.sum + " de 21 (ansiedade " + r.bandName.toLowerCase() + ")" +
+      "\nDificuldade no dia a dia (não pontuada): " + FUNC[func].toLowerCase();
+    $("status").textContent = "";
+    $("fallback").hidden = true;
+    refreshPdf();
+    show("result");
+  }
+
+  function copy() {
+    var done = function () { $("status").textContent = "Resultado copiado."; };
+    var fail = function () {
+      var ta = $("fallback"); ta.value = lastText; ta.hidden = false; ta.focus(); ta.select();
+      $("status").textContent = "Não foi possível copiar sozinho. O texto está selecionado: use Ctrl+C ou o menu de copiar.";
+    };
+    try { navigator.clipboard.writeText(lastText).then(done, fail); } catch (e) { fail(); }
+  }
+
+  /* ---------- PDF ---------- */
+  // Dentro do claude.ai o arquivo sai pelo recurso "downloads"; em um site próprio, o jsPDF salva direto.
+  var HAS_CLAUDE = !!(window.claude && window.claude.use);
+  function refreshPdf() { $("pdf").hidden = !(window.jspdf && window.jspdf.jsPDF && (downloads || !HAS_CLAUDE)); }
+
+  function buildPdf(res) {
+    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+    var PW = 210, M = 16, CW = PW - 2 * M, BOTTOM = 280;
+    var TEAL = [15, 122, 146], INK = [20, 32, 42], MUTED = [85, 98, 111], LINE = [216, 224, 230],
+        SOFT = [221, 240, 245], BAND = [30, 34, 43],
+        Z = [[207, 233, 240], [140, 202, 218], [63, 160, 184], [12, 94, 115]];
+    var r = res.r, func = res.ans[TOTAL_Q - 1], y;
+
+    function color(c) { doc.setTextColor(c[0], c[1], c[2]); }
+    function fill(c) { doc.setFillColor(c[0], c[1], c[2]); }
+    function ensure(need) { if (y + need > BOTTOM) { doc.addPage(); y = 20; } }
+
+    // faixa de marca
+    fill(BAND); doc.rect(0, 0, PW, 40, "F");
+    if (logoData) { var lh = 40, lw = lh * 1400 / 600; doc.addImage(logoData, "JPEG", (PW - lw) / 2, 0, lw, lh); }
+    fill(TEAL); doc.rect(0, 40, PW, 1.2, "F");
+
+    y = 52;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); color(TEAL);
+    doc.text("GENERALIZED ANXIETY DISORDER \u00B7 GAD-7", M, y);
+    y += 8;
+    doc.setFontSize(19); color(INK);
+    doc.text("Escala GAD-7", M, y);
+    y += 7;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10); color(MUTED);
+    doc.text((res.nome ? "Nome: " + res.nome + "   \u00B7   " : "") + "Data: " + res.data, M, y);
+    y += 9;
+
+    // pontuação
+    var tl = doc.splitTextToSize(BANDS[r.band].text, CW - 62);
+    var bh = Math.max(34, 20 + tl.length * 4.6);
+    fill(SOFT); doc.roundedRect(M, y, CW, bh, 2.5, 2.5, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(38); color(TEAL);
+    doc.text(String(r.sum), M + 9, y + 23);
+    doc.setFontSize(10); color(MUTED);
+    doc.text("de 21 pontos", M + 9, y + 29.5);
+    doc.setFontSize(12); color(INK);
+    doc.text("Ansiedade " + r.bandName.toLowerCase(), M + 54, y + 10);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
+    doc.text(tl, M + 54, y + 17);
+    y += bh + 6;
+
+    // faixa de gravidade
+    ensure(46);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); color(INK);
+    doc.text("Faixa de gravidade", M, y);
+    y += 16;
+    var gx = M, gap = 1.2, barY = y;
+    BANDS.forEach(function (b, i) {
+      var w = CW * b.cells / 22 - gap;
+      fill(Z[i]); doc.roundedRect(gx, barY, w, 4.5, 1, 1, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); color(i === r.band ? TEAL : INK);
+      doc.text(b.name, gx + w / 2, barY + 9.5, { align: "center" });
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8); color(MUTED);
+      doc.text(b.lo + " a " + b.hi, gx + w / 2, barY + 13.5, { align: "center" });
+      gx += w + gap;
+    });
+    var px = M + CW * r.pos;
+    fill(INK); doc.circle(px, barY - 6.2, 3.7, "F");
+    doc.triangle(px - 1.8, barY - 3, px + 1.8, barY - 3, px, barY - 0.4, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(255, 255, 255);
+    doc.text(String(r.sum), px, barY - 5.1, { align: "center" });
+    y = barY + 20;
+
+    // dificuldade funcional
+    ensure(14);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); color(INK);
+    doc.text("Dificuldade no dia a dia", M, y);
+    y += 6;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10); color(INK);
+    doc.text(FUNC[func] + "  (pergunta 8, não entra na pontuação)", M, y);
+    y += 9;
+
+    // respostas
+    ensure(30);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); color(INK);
+    doc.text("Respostas por pergunta", M, y);
+    y += 7;
+    function thead() {
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); color(MUTED);
+      doc.text("Nº", M, y); doc.text("PROBLEMA", M + 9, y); doc.text("RESPOSTA", M + 112, y);
+      doc.text("PONTOS", M + CW, y, { align: "right" });
+      doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.3);
+      doc.line(M, y + 1.8, M + CW, y + 1.8);
+      y += 6;
+    }
+    thead();
+    ITEMS.forEach(function (t, i) {
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8.5);
+      var tx = doc.splitTextToSize(t, 98);
+      var rs = doc.splitTextToSize(FREQ[res.ans[i]], 50);
+      var rh = Math.max(tx.length, rs.length) * 3.7 + 2.9;
+      if (y + rh > BOTTOM) { doc.addPage(); y = 20; thead(); doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); }
+      color(INK);
+      doc.text(String(i + 1), M, y);
+      doc.text(tx, M + 9, y);
+      color(MUTED); doc.text(rs, M + 112, y);
+      color(INK); doc.text(String(res.ans[i]), M + CW, y, { align: "right" });
+      doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.2);
+      doc.line(M, y + rh - 2.4, M + CW, y + rh - 2.4);
+      y += rh;
+    });
+    y += 4;
+
+    // notas
+    var notes = [
+      "A pontuação é a soma das sete primeiras perguntas (0 a 21): nenhuma vez = 0, vários dias = 1, mais da metade dos dias = 2, quase todos os dias = 3. A pergunta 8, sobre a dificuldade no dia a dia, não entra na soma. Faixas: mínima, 0 a 4; leve, 5 a 9; moderada, 10 a 14; grave, 15 a 21.",
+      "O ponto de corte mais usado é 10 pontos (89% de sensibilidade e 82% de especificidade para transtorno de ansiedade generalizada no estudo original); alguns autores sugerem 8 pontos para ampliar a sensibilidade.",
+      "Referências: Spitzer, R. L., Kroenke, K., Williams, J. B. W., & Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: the GAD-7. Archives of Internal Medicine, 166(10), 1092\u20131097. Versão em português do Brasil: Moreno, A. L., et al. (2016). Temas em Psicologia, 24(1).",
+      "Este resultado é uma triagem de sintomas e não constitui diagnóstico nem avaliação psicológica. A interpretação clínica cabe a profissional habilitado. Em caso de sofrimento intenso, procure um profissional de saúde; no Brasil, o CVV atende 24 horas pelo 188."
+    ];
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); color(MUTED);
+    notes.forEach(function (n) {
+      var ls = doc.splitTextToSize(n, CW);
+      ensure(ls.length * 3.4 + 2.5);
+      doc.text(ls, M, y);
+      y += ls.length * 3.4 + 2.5;
+    });
+
+    // rodapé em todas as páginas
+    var pages = doc.getNumberOfPages();
+    for (var p = 1; p <= pages; p++) {
+      doc.setPage(p);
+      doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.3);
+      doc.line(M, 286, M + CW, 286);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); color(MUTED);
+      doc.text("Espaço GT \u00B7 Psicologia e Psicoterapia   |   " + CREDIT, M, 290.5);
+      doc.text("Página " + p + " de " + pages, M + CW, 290.5, { align: "right" });
+    }
+    return doc;
+  }
+
+  function savePdf() {
+    if (!lastResult || (HAS_CLAUDE && !downloads)) return;
+    var st = $("status");
+    var doc;
+    try { doc = buildPdf(lastResult); } catch (e) { st.textContent = "Não foi possível montar o PDF. Use \u201CCopiar resultado\u201D."; return; }
+    var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var name = "GAD7-resultado-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".pdf";
+    if (!HAS_CLAUDE) {
+      try { doc.save(name); st.textContent = "PDF gerado."; } catch (e) { st.textContent = "Não foi possível gerar o PDF. Use \u201CCopiar resultado\u201D."; }
+      return;
+    }
+    downloads.save({ filename: name, data: doc.output("arraybuffer") }).then(function () {
+      st.textContent = "PDF salvo.";
+    }, function (err) {
+      var c = err && err.code;
+      if (c === "declined") st.textContent = "Download cancelado.";
+      else if (c === "rate_limited") st.textContent = "Aguarde um instante e tente baixar de novo.";
+      else if (c === "host_unavailable") st.textContent = "Este aplicativo não salva arquivos. Abra a página em um navegador ou em um computador para baixar o PDF.";
+      else st.textContent = "Não foi possível salvar o PDF aqui. Use \u201CCopiar resultado\u201D.";
+    });
+  }
+
+  // logo para o PDF e capacidade de download (ambos opcionais)
+  try {
+    fetch("logo-banner.jpg").then(function (r) { return r.blob(); }).then(function (b) {
+      var fr = new FileReader(); fr.onload = function () { logoData = fr.result; }; fr.readAsDataURL(b);
+    }).catch(function () {});
+  } catch (e) {}
+  try {
+    if (window.claude && window.claude.use) {
+      window.claude.use("downloads").then(function (d) { downloads = d; refreshPdf(); }, function () {});
+    }
+  } catch (e) {}
+
+  $("start").addEventListener("click", function () { idx = 0; show("quiz"); render(); });
+  $("back").addEventListener("click", function () { clearTimeout(timer); if (idx > 0) { idx--; render(); } });
+  $("next").addEventListener("click", next);
+  $("copy").addEventListener("click", copy);
+  $("pdf").addEventListener("click", savePdf);
+  $("redo").addEventListener("click", function () { reset(); idx = 0; show("intro"); });
+  document.addEventListener("keydown", function (e) {
+    if ($("quiz").hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[0-3]$/.test(e.key)) {
+      var inp = $("o" + e.key); if (inp) { inp.checked = true; choose(Number(e.key)); }
+    }
+  });
+  document.body.setAttribute("data-screen", "intro");
+})();
+</script>
+
+</body></html>
