@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EET – Escala de Estresse no Trabalho</title>
+<meta name="claude:search" content="Aplicação de escala psicológica em português: a EET (Escala de Estresse no Trabalho) com 23 afirmações respondidas de 1 a 5. Ao final calcula o escore médio, classifica o nível de estresse e mostra os itens mais críticos e sugestões de encaminhamento para o profissional. Semelhante a um questionário de triagem clínica online.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:0;padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f9;--card:#fff;--tx:#1d2733;--mut:#5d6b7a;--ac:#1f6f84;--acx:#fff;--bd:#d9dfe6;--ok:#2f855a;--mid:#b7791f;--hi:#c05621;--vh:#c53030}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171d;--card:#1b222b;--tx:#e6ebf0;--mut:#9aa8b6;--ac:#4fb3c9;--acx:#0d1620;--bd:#2f3a46;--ok:#68d391;--mid:#ecc94b;--hi:#f6ad55;--vh:#fc8181}}
+:root[data-theme="dark"]{--bg:#12171d;--card:#1b222b;--tx:#e6ebf0;--mut:#9aa8b6;--ac:#4fb3c9;--acx:#0d1620;--bd:#2f3a46;--ok:#68d391;--mid:#ecc94b;--hi:#f6ad55;--vh:#fc8181}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+.brand{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:linear-gradient(180deg,#1b2530,#12171d);color:#e6ebf0;text-align:center;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 16px;margin:-16px -16px 16px;border-bottom:3px solid #1f6f84}
+.brand img{width:120px;height:120px;border-radius:50%;display:block;margin:0 auto 8px}
+.brand small{color:#9aa8b6}
+.cred{text-align:center;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
+h1{font-size:1.4rem;margin:0 0 4px}h2{font-size:1.1rem;margin:0 0 8px}
+.mut{color:var(--mut);font-size:.9rem}
+input[type=text],input[type=date]{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 10px}
+button{font:inherit;padding:10px 16px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:var(--acx);cursor:pointer}
+button.sec{background:transparent;color:var(--ac)}
+.q p{margin:0 0 8px;font-weight:500}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.opts label{border:1px solid var(--bd);border-radius:8px;text-align:center;padding:8px 0;cursor:pointer;font-weight:600}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label:has(input:checked){background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.opts label:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
+.leg{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mut);margin-top:4px}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ac);width:0}
+.score{font-size:2.4rem;font-weight:700;line-height:1}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;border:1px solid currentColor;font-weight:600}
+li{margin-bottom:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.hide{display:none}
+.pdfhead{display:none;align-items:center;gap:12px;margin-bottom:12px}.pdfhead img{width:70px;height:70px;border-radius:50%}
+.pdfmode{--bg:#fff;--card:#fff;--tx:#1d2733;--mut:#5d6b7a;--bd:#d9dfe6;--ok:#2f855a;--mid:#b7791f;--hi:#c05621;--vh:#c53030;background:#fff;color:#1d2733;padding:4px}.pdfmode .noprint{display:none!important}.pdfmode .pdfhead{display:flex}
+@media print{body{background:#fff;color:#000}.brand{margin:0 0 12px}#start,#quiz{display:none}.noprint{display:none}.card{border-color:#999}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><img src="data:image/jpeg;base64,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" alt="Logo Espaço GT – Psicologia e Psicoterapia"><small>Espaço GT · Psicologia e Psicoterapia</small></header>
+<section id="start" class="card">
+  <h1>EET – Escala de Estresse no Trabalho</h1>
+  <p class="mut">Escala de Paschoal e Tamayo (2004), 23 afirmações. Não há respostas certas ou erradas: marque o quanto você concorda com cada frase, pensando no seu trabalho atual.</p>
+  <label>Nome do paciente<input type="text" id="nome" autocomplete="off"></label>
+  <label>Data<input type="date" id="data"></label>
+  <button id="go">Iniciar</button>
+</section>
+
+<section id="quiz" class="hide">
+  <div class="card"><div class="mut" id="prog">0 de 23</div><div class="bar"><i id="pb"></i></div>
+  <div class="leg"><span>1 = Discordo totalmente</span><span>5 = Concordo totalmente</span></div></div>
+  <div id="qs"></div>
+  <p class="mut hide" id="warn" style="color:var(--vh)">Responda todas as afirmações para ver o resultado.</p>
+  <button id="fin">Ver resultado</button>
+</section>
+
+<section id="res" class="hide">
+  <div class="pdfhead"><img id="pdfimg" alt=""><div><b>Espaço GT · Psicologia e Psicoterapia</b><br><span class="mut">Adaptação: Neuropsicólogo Paulo Gomes – CRP 11/13235</span></div></div>
+  <div class="card">
+    <h1>Resultado – EET</h1>
+    <div class="mut" id="who"></div>
+    <div style="margin:14px 0"><span class="score" id="sc"></span> <span class="mut">/ 5,00 (média)</span></div>
+    <span class="badge" id="lv"></span>
+    <p id="lvtx" style="margin-top:10px"></p>
+  </div>
+  <div class="card"><h2>Itens mais críticos (resposta 4 ou 5)</h2><ul id="crit"></ul></div>
+  <div class="card"><h2>Considerações para encaminhamento</h2><ul id="enc"></ul>
+    <p class="mut">As faixas abaixo são orientativas: a EET não possui pontos de corte oficiais. Use o resultado junto com entrevista clínica e demais instrumentos; ele não é diagnóstico.</p></div>
+  <div class="card"><h2>Todas as respostas</h2><ol id="all" style="padding-left:20px"></ol></div>
+  <div class="row noprint">
+    <button id="cp">Copiar resumo</button>
+    <button id="pdf">Baixar PDF</button>
+    <button class="sec" id="again">Nova aplicação</button>
+  </div>
+  <p class="mut" id="cpok" style="min-height:1.5em"></p>
+</section>
+<p class="mut cred"><b>Adaptação para aplicação digital:</b> Neuropsicólogo Paulo Gomes – CRP 11/13235<br>Espaço GT · Psicologia e Psicoterapia</p>
+<p class="mut">Referência: Paschoal, T., &amp; Tamayo, A. (2004). Validação da Escala de Estresse no Trabalho. <em>Estudos de Psicologia (Natal)</em>, 9(1), 45–52.</p>
+</main>
+<script>
+// Itens da EET. Confira a redação com a publicação original antes do uso clínico.
+const ITENS=[
+"A forma como as tarefas são distribuídas em minha área tem me deixado nervoso(a).",
+"O tipo de controle existente em meu trabalho me irrita.",
+"A falta de autonomia na execução do meu trabalho tem sido desgastante.",
+"Tenho me sentido incomodado(a) com a falta de confiança de meu superior sobre o meu trabalho.",
+"Sinto-me irritado(a) com a deficiência na divulgação de informações sobre decisões organizacionais.",
+"Sinto-me incomodado(a) com a falta de informações sobre minhas tarefas no trabalho.",
+"A falta de comunicação entre mim e meus colegas de trabalho deixa-me irritado(a).",
+"Sinto-me incomodado(a) por meu superior tratar-me mal na frente de colegas de trabalho.",
+"Sinto-me incomodado(a) por ter que realizar tarefas que estão além de minha capacidade.",
+"Fico de mau humor por ter que trabalhar durante muito tempo sem parar.",
+"Sinto-me incomodado(a) com a falta de compreensão sobre quais são minhas responsabilidades neste trabalho.",
+"Tenho me sentido incomodado(a) com a deficiência nos treinamentos para capacitação profissional.",
+"Fico de mau humor com a morosidade da estrutura organizacional.",
+"Fico irritado(a) com a discriminação/favoritismo no meu ambiente de trabalho.",
+"Tenho me sentido incomodado(a) com a competição no meu ambiente de trabalho.",
+"Fico de mau humor por me sentir isolado(a) na organização.",
+"Fico irritado(a) por ser pouco valorizado(a) por meus superiores.",
+"As poucas perspectivas de crescimento na carreira têm me deixado angustiado(a).",
+"Tenho me sentido incomodado(a) por trabalhar em tarefas sem clareza de prioridades.",
+"Tenho me sentido desgastado(a) emocionalmente com o meu trabalho.",
+"Sinto-me sobrecarregado(a) pelo excesso de trabalho.",
+"Tenho me sentido ansioso(a) com a insegurança sobre o meu futuro na organização.",
+"Passei a ter dificuldade para relaxar depois do expediente por causa do trabalho."
+];
+const FAIXAS=[
+{max:2.0,n:"Baixo",c:"var(--ok)",t:"Poucos sinais de estresse ocupacional no momento.",e:["Reforçar fatores de proteção e rotina de autocuidado.","Reaplicar a escala se houver mudanças no trabalho."]},
+{max:3.0,n:"Moderado",c:"var(--mid)",t:"Presença de estressores que merecem atenção.",e:["Explorar em sessão os itens mais críticos e as estratégias de enfrentamento.","Orientar sobre pausas, limites de jornada e apoio social.","Reavaliar em 4 a 8 semanas."]},
+{max:4.0,n:"Elevado",c:"var(--hi)",t:"Estresse ocupacional relevante, com possível impacto na saúde e no desempenho.",e:["Psicoterapia focada no manejo do estresse ocupacional.","Investigar sintomas de ansiedade, depressão e burnout com instrumentos específicos.","Avaliar conversa com gestão/RH ou medicina do trabalho, com consentimento do paciente.","Reavaliar em 2 a 4 semanas."]},
+{max:5.1,n:"Muito elevado",c:"var(--vh)",t:"Estresse ocupacional intenso; priorizar a avaliação de risco e de saúde.",e:["Avaliação clínica ampla, incluindo risco de adoecimento e de ideação suicida.","Considerar encaminhamento a psiquiatria/médico clínico se houver sintomas físicos ou psíquicos importantes.","Discutir afastamento, adequações de função ou carga com medicina do trabalho.","Acompanhamento semanal e reavaliação em 2 semanas."]}
+];
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toFixed(2).replace(".",",");
+let R={};
+$("data").value=new Date().toISOString().slice(0,10);
+$("qs").innerHTML=ITENS.map((t,i)=>`<div class="card q"><p>${i+1}. ${t}</p><div class="opts">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="q${i}" value="${v}">${v}</label>`).join("")}</div></div>`).join("");
+function upd(){const n=ITENS.filter((_,i)=>document.querySelector(`input[name=q${i}]:checked`)).length;$("prog").textContent=n+" de "+ITENS.length;$("pb").style.width=(n/ITENS.length*100)+"%"}
+$("qs").addEventListener("change",upd);
+$("go").onclick=()=>{$("start").classList.add("hide");$("quiz").classList.remove("hide");window.scrollTo(0,0)};
+$("fin").onclick=()=>{
+  R=ITENS.map((_,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);return c?+c.value:0});
+  const miss=R.findIndex(v=>!v);
+  if(miss>=0){$("warn").classList.remove("hide");document.querySelector(`input[name=q${miss}]`).closest(".card").scrollIntoView({block:"center"});return}
+  $("warn").classList.add("hide");
+  const m=R.reduce((a,b)=>a+b,0)/R.length,f=FAIXAS.find(x=>m<=x.max);
+  $("who").textContent=($("nome").value||"Paciente sem nome")+" · "+new Date($("data").value+"T12:00").toLocaleDateString("pt-BR");
+  $("sc").textContent=fmt(m);$("lv").textContent=f.n;$("lv").style.color=f.c;$("lvtx").textContent=f.t;
+  const cr=R.map((v,i)=>[v,i]).filter(x=>x[0]>=4).sort((a,b)=>b[0]-a[0]);
+  $("crit").innerHTML=cr.length?cr.map(([v,i])=>`<li><b>${v}</b> – ${i+1}. ${ITENS[i]}</li>`).join(""):"<li>Nenhum item com 4 ou 5.</li>";
+  $("enc").innerHTML=f.e.map(x=>`<li>${x}</li>`).join("");
+  $("all").innerHTML=R.map((v,i)=>`<li value="${i+1}"><b>${v}</b> – ${ITENS[i]}</li>`).join("");
+  R={r:R,m,f,cr};
+  $("quiz").classList.add("hide");$("res").classList.remove("hide");window.scrollTo(0,0);
+};
+$("cp").onclick=async()=>{
+  const t=`Espaço GT – Psicologia e Psicoterapia\nEET – Escala de Estresse no Trabalho\n${$("who").textContent}\nMédia: ${fmt(R.m)} / 5,00 – Nível: ${R.f.n}\n\nItens críticos (4–5):\n`+(R.cr.length?R.cr.map(([v,i])=>`- (${v}) ${i+1}. ${ITENS[i]}`).join("\n"):"- nenhum")+`\n\nConsiderações:\n`+R.f.e.map(x=>"- "+x).join("\n")+"\n\nAdaptação: Neuropsicólogo Paulo Gomes – CRP 11/13235";
+  try{await navigator.clipboard.writeText(t);$("cpok").textContent="Resumo copiado."}catch(e){$("cpok").textContent="Não foi possível copiar o resumo."}
+};
+$("pdf").onclick=()=>{
+  const J=window.jspdf&&window.jspdf.jsPDF;
+  if(!J){window.print();return}
+  const d=new J({unit:"mm",format:"a4"}),W=210,H=297,M=16,CW=W-2*M;let y=0;
+  const cl=s=>String(s).replace(/[–—]/g,"-").replace(/·/g,"-");
+  const room=h=>{if(y+h>H-18){d.addPage();y=M}};
+  const tx=(s,size,bold,rgb,gap)=>{
+    d.setFont("helvetica",bold?"bold":"normal");d.setFontSize(size);d.setTextColor.apply(d,rgb||[29,39,51]);
+    const lh=size*0.3528*1.4;
+    d.splitTextToSize(cl(s),CW).forEach(l=>{room(lh);y+=lh;d.text(l,M,y)});
+    y+=(gap==null?1.5:gap)};
+  const h2=s=>{y+=3;room(14);tx(s,12,true,[31,111,132],2)};
+  const cores={"Baixo":[47,133,90],"Moderado":[183,121,31],"Elevado":[192,86,33],"Muito elevado":[197,48,48]};
+  d.setFillColor(27,37,48);d.rect(0,0,W,38,"F");
+  try{d.addImage(document.querySelector(".brand img").src,"JPEG",M,5,28,28)}catch(e){}
+  d.setTextColor(255,255,255);d.setFont("helvetica","bold");d.setFontSize(17);d.text("Espaço GT",M+34,16);
+  d.setFont("helvetica","normal");d.setFontSize(10);d.text("Psicologia e Psicoterapia",M+34,22);
+  d.setFontSize(11);d.text("EET - Escala de Estresse no Trabalho",M+34,30);
+  d.setFillColor(31,111,132);d.rect(0,38,W,1.2,"F");
+  y=48;
+  tx($("who").textContent,11,true,null,4);
+  tx("Escore médio",9,false,[93,107,122],0);
+  d.setFont("helvetica","bold");d.setFontSize(26);d.setTextColor(29,39,51);y+=10;d.text(fmt(R.m)+"  / 5,00",M,y);y+=3;
+  const cc=cores[R.f.n];d.setFontSize(13);d.setTextColor.apply(d,cc);y+=7;d.text("Nível: "+R.f.n,M,y);y+=3;
+  tx(R.f.t,10,false,null,2);
+  h2("Itens mais críticos (resposta 4 ou 5)");
+  if(R.cr.length)R.cr.forEach(([v,i])=>tx("("+v+")  "+(i+1)+". "+ITENS[i],9.5,false,null,1.2));else tx("Nenhum item com 4 ou 5.",9.5);
+  h2("Considerações para encaminhamento");
+  R.f.e.forEach(x=>tx("- "+x,9.5,false,null,1.2));
+  y+=1;tx("As faixas são orientativas: a EET não possui pontos de corte oficiais. Use o resultado junto com entrevista clínica e demais instrumentos; ele não é diagnóstico.",8.5,false,[93,107,122],2);
+  h2("Todas as respostas");
+  R.r.forEach((v,i)=>tx((i+1)+". "+ITENS[i]+"  [resposta: "+v+"]",9,false,null,1));
+  y+=3;tx("Referência: Paschoal, T., & Tamayo, A. (2004). Validação da Escala de Estresse no Trabalho. Estudos de Psicologia (Natal), 9(1), 45-52.",8,false,[93,107,122],0);
+  const N=d.getNumberOfPages();
+  for(let i=1;i<=N;i++){d.setPage(i);d.setDrawColor(217,223,230);d.line(M,H-14,W-M,H-14);
+    d.setFont("helvetica","normal");d.setFontSize(8);d.setTextColor(93,107,122);
+    d.text("Adaptação: Neuropsicólogo Paulo Gomes - CRP 11/13235  |  Espaço GT - Psicologia e Psicoterapia",M,H-9);
+    d.text(i+"/"+N,W-M,H-9,{align:"right"})}
+  const nome=($("nome").value||"paciente").trim().replace(/[^\w\-]+/g,"_");
+  d.save("EET_"+nome+".pdf");
+};
+$("again").onclick=()=>{document.querySelectorAll("input[type=radio]").forEach(x=>x.checked=false);upd();$("nome").value="";$("res").classList.add("hide");$("start").classList.remove("hide");window.scrollTo(0,0)};
+</script>
+</body>
+</html>
