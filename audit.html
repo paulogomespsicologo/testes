@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Questionário em português com 10 perguntas sobre o consumo de bebidas alcoólicas (AUDIT, Alcohol Use Disorders Identification Test, da OMS), na versão do Espaço GT Psicologia e Psicoterapia. Quem responde recebe a pontuação de 0 a 40, a zona de risco (baixo risco, uso de risco, uso nocivo ou possível dependência) e o resultado por domínio: consumo, sintomas de dependência e danos. Permite baixar o resultado em PDF. Também chamado de teste de álcool ou questionário de uso de álcool.">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Escala AUDIT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Layout: faixa de marca em azul-ardósia no topo (logo do Espaço GT), depois uma coluna estreita com uma tela por vez: início, pergunta a pergunta, resultado. Acento em verde-azulado, tirado da logo; as quatro zonas de risco usam uma rampa do mesmo matiz. */
+  :root {
+    --bg: #F1F5F7;
+    --surface: #FFFFFF;
+    --fg: #14202A;
+    --muted: #55626F;
+    --line: #D8E0E6;
+    --accent: #0F7A92;
+    --accent-soft: #DDF0F5;
+    --on-accent: #FFFFFF;
+    --track: #E1E8ED;
+    --band: #1E222B;
+    --z1: #CFE9F0; --z2: #8CCADA; --z3: #3FA0B8; --z4: #0C5E73;
+    --warn: #B4472A; --warn-soft: #FCEBE4;
+    --font-display: "Figtree", "Segoe UI", "Helvetica Neue", sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12151C; --surface: #1A1F2A; --fg: #EAF0F4; --muted: #9BA7B4; --line: #2B3341;
+      --accent: #4FC0D8; --accent-soft: #16313B; --on-accent: #06222B; --track: #2A3140;
+      --z1: #213E4A; --z2: #2B6577; --z3: #3B93AB; --z4: #6FD3EA;
+      --warn: #F29A82; --warn-soft: #3A2420;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12151C; --surface: #1A1F2A; --fg: #EAF0F4; --muted: #9BA7B4; --line: #2B3341;
+    --accent: #4FC0D8; --accent-soft: #16313B; --on-accent: #06222B; --track: #2A3140;
+    --z1: #213E4A; --z2: #2B6577; --z3: #3B93AB; --z4: #6FD3EA;
+    --warn: #F29A82; --warn-soft: #3A2420;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    padding: 0 0 56px;
+  }
+
+  /* Faixa de marca */
+  .brand { background: var(--band); border-bottom: 3px solid var(--accent); display: flex; justify-content: center; overflow: hidden; height: 196px; transition: height 0.25s ease; }
+  .brand img { flex: none; height: 100%; width: auto; max-width: none; display: block; }
+  body:not([data-screen="intro"]) .brand { height: 118px; }
+
+  .wrap {
+    max-width: 680px; margin-inline: auto; display: grid; gap: 20px; min-width: 0;
+    padding-block: 24px 0;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
+  .muted { color: var(--muted); }
+  .small { font-size: 13.5px; }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 18px; min-width: 0; }
+  @media (max-width: 440px) { .panel { padding: 18px; } }
+
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .btn { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 10px; padding: 11px 18px; font-weight: 600; min-height: 46px; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn.primary:hover { filter: brightness(1.07); }
+  .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* Início */
+  .byline { display: grid; gap: 2px; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 14px; }
+  .byline strong { font-weight: 600; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; margin: 0; list-style: none; }
+  .facts li { font-size: 14px; color: var(--muted); }
+  .facts b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  .dims { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .dims li { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+  .dims strong { font-weight: 600; }
+  .dims .rng { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-weight: 600; font-size: 14px; }
+  .field input, .field select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; min-height: 46px; width: 100%; }
+  .field input::placeholder { color: var(--muted); opacity: 0.8; }
+
+  /* Questionário */
+  .progress { display: grid; gap: 8px; }
+  .progress-head { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar { height: 6px; background: var(--track); border-radius: 99px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.25s ease; }
+  .stem { font-size: 14px; color: var(--muted); }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 14px; }
+  legend { padding: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 4.6vw, 1.5rem); line-height: 1.3; text-wrap: pretty; margin-bottom: 18px; }
+  legend:focus { outline: none; }
+  .opts { display: grid; gap: 8px; }
+  .opt { position: relative; }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt label { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 52px; cursor: pointer; background: var(--surface); }
+  .opt label:hover { border-color: var(--accent); }
+  .opt .n { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .opt input:checked + label { border-color: var(--accent); background: var(--accent-soft); }
+  .opt input:checked + label .n { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .opt input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .nav { display: flex; justify-content: space-between; gap: 10px; }
+  .hint { padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); font-size: 14px; }
+
+  /* Resultado */
+  #result { display: grid; gap: 20px; }
+  .total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+  .big { font-family: var(--font-display); font-weight: 700; font-size: clamp(3.4rem, 16vw, 5rem); line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .of { font-size: 1.25rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+  .gauge { position: relative; padding-top: 34px; }
+  .segs { display: flex; border-radius: 6px; overflow: hidden; }
+  .segs > i { display: block; height: 14px; min-width: 0; border-right: 2px solid var(--surface); }
+  .segs > i:last-child { border-right: 0; }
+  .legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin-top: 14px; }
+  .lg { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.35; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .lg i { flex: none; width: 12px; height: 12px; border-radius: 3px; margin-top: 3px; }
+  .lg b { display: block; color: var(--fg); font-weight: 600; }
+  .lg.on b { color: var(--accent); }
+  .pin { position: absolute; top: 0; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: var(--fg); color: var(--surface); border: 2px solid var(--surface); display: grid; place-items: center; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pin::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg); border-bottom: 0; }
+  .care { padding: 12px 14px; border-radius: 8px; background: var(--warn-soft); border-left: 4px solid var(--warn); font-size: 14.5px; display: grid; gap: 6px; }
+  .care strong { font-weight: 600; }
+  .subs { display: grid; gap: 20px; }
+  .sub { display: grid; gap: 8px; min-width: 0; }
+  .sub-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+  .sub-head h3 { font-size: 1.05rem; }
+  .sub-val { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .track { position: relative; height: 10px; background: var(--track); border-radius: 99px; }
+  .track > i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 99px; }
+  .flags { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+  details { border-top: 1px solid var(--line); padding-top: 14px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 460px; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 0; padding-left: 10px; }
+  td.skip { color: var(--muted); }
+  textarea { width: 100%; min-height: 150px; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .note { border-left: 3px solid var(--line); padding-left: 12px; }
+  .help { padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); font-size: 14px; }
+  #status { min-height: 1.2em; }
+
+  /* Rodapé */
+  .foot { display: grid; gap: 2px; text-align: center; font-size: 13px; color: var(--muted); padding-top: 8px; }
+  .foot strong { color: var(--fg); font-weight: 600; }
+  body[data-screen="intro"] .foot { display: none; }
+
+  @media (prefers-reduced-motion: reduce) { .bar > i, .brand { transition: none; } }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+<body>
+<header class="brand"><img src="logo-banner.jpg" alt="Espaço GT – Psicologia e Psicoterapia" width="1400" height="600"></header>
+
+<div class="wrap">
+  <!-- INÍCIO -->
+  <main id="intro" class="panel">
+    <div style="display:grid;gap:8px">
+      <p class="eyebrow">Alcohol Use Disorders Identification Test · AUDIT</p>
+      <h1>Escala AUDIT</h1>
+      <p class="muted">Rastreio do padrão de consumo de bebidas com álcool.</p>
+    </div>
+    <div class="byline">
+      <span>Versão digital</span>
+      <strong>Neuropsicólogo Paulo Gomes · CRP 11/13235</strong>
+    </div>
+    <p>Dez perguntas sobre quanto e com que frequência você bebe, sobre sintomas de dependência e sobre problemas ligados à bebida. Se você nunca bebe, ou quase não bebe, algumas perguntas são puladas. Responda com sinceridade: as respostas ficam só nesta página.</p>
+    <ul class="facts">
+      <li><b>10</b> perguntas</li>
+      <li><b>0 a 40</b> pontos</li>
+      <li><b>~3</b> minutos</li>
+    </ul>
+    <ul class="dims">
+      <li><strong>Zona I · Baixo risco <span class="rng">· 0 a 7 pontos</span></strong><span class="muted small">Padrão de baixo risco.</span></li>
+      <li><strong>Zona II · Uso de risco <span class="rng">· 8 a 15 pontos</span></strong><span class="muted small">Consumo que pede orientação breve.</span></li>
+      <li><strong>Zona III · Uso nocivo <span class="rng">· 16 a 19 pontos</span></strong><span class="muted small">Consumo com prejuízos, que pede aconselhamento e acompanhamento.</span></li>
+      <li><strong>Zona IV · Possível dependência <span class="rng">· 20 a 40 pontos</span></strong><span class="muted small">Pede avaliação e tratamento com especialista.</span></li>
+    </ul>
+    <div class="field">
+      <label for="nome">Nome (opcional)</label>
+      <input id="nome" type="text" autocomplete="off" maxlength="80" placeholder="Aparece apenas no PDF do resultado">
+    </div>
+    <div class="field">
+      <label for="corte">Ponto de corte para uso de risco</label>
+      <select id="corte">
+        <option value="8" selected>8 pontos (padrão)</option>
+        <option value="7">7 pontos (mulheres e homens acima de 65 anos, sugestão da OMS)</option>
+      </select>
+    </div>
+    <p class="small muted note">Esta escala é uma triagem e não faz diagnóstico. Uma “dose” equivale, aproximadamente, a 1 lata de cerveja (350 ml), 1 taça de vinho (cerca de 120 ml) ou 1 dose de destilado (cerca de 40 ml).</p>
+    <div class="row"><button class="btn primary" id="start" type="button">Começar</button></div>
+  </main>
+
+  <!-- QUESTIONÁRIO -->
+  <main id="quiz" class="panel" hidden>
+    <div class="progress">
+      <div class="progress-head"><span id="count">Pergunta 1 de 10</span><span id="pct">0%</span></div>
+      <div class="bar" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="pbar"><i id="pfill" style="width:0%"></i></div>
+    </div>
+    <fieldset id="fs">
+      <p class="stem" id="stem"></p>
+      <legend id="q" tabindex="-1"></legend>
+      <div class="opts" id="opts"></div>
+    </fieldset>
+    <p class="hint" id="hint" hidden>Uma dose equivale, aproximadamente, a 1 lata de cerveja (350 ml), 1 taça de vinho (cerca de 120 ml) ou 1 dose de destilado (cerca de 40 ml).</p>
+    <div class="nav">
+      <button class="btn" id="back" type="button">Voltar</button>
+      <button class="btn primary" id="next" type="button" disabled>Próxima</button>
+    </div>
+    <p class="small muted">Dica: use as teclas numéricas que aparecem nos círculos para responder.</p>
+  </main>
+
+  <!-- RESULTADO -->
+  <section id="result" hidden>
+    <div class="panel">
+      <p class="eyebrow">Seu resultado</p>
+      <p class="muted small" id="who"></p>
+      <div class="total">
+        <span class="big" id="score">0</span>
+        <span class="of">de 40 pontos</span>
+        <span class="pill" id="bandPill">Zona I</span>
+      </div>
+      <p id="bandText"></p>
+      <div>
+        <div class="gauge" id="gauge" role="img"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+
+    <div class="care" id="careHigh" hidden role="note">
+      <strong>Importante</strong>
+      <span>Se você bebe com frequência e em grande quantidade, não pare de beber de repente por conta própria: a abstinência pode ser perigosa. Procure acompanhamento médico, na unidade de saúde ou no CAPS AD mais próximo.</span>
+    </div>
+
+    <div class="panel">
+      <h2>Por domínio</h2>
+      <div class="subs" id="subs"></div>
+      <div id="flagsBox" hidden>
+        <h3 style="font-size:1.05rem;margin-bottom:8px">Sinais de atenção</h3>
+        <ul class="flags small" id="flags"></ul>
+        <p class="small muted" style="margin-top:8px">A OMS sugere considerar o nível de cuidado seguinte ao da zona quando há pontuação 2 ou mais nas perguntas 4 a 6, ou 4 nas perguntas 9 ou 10.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Como ler este resultado</h2>
+      <p class="small muted note" id="howText"></p>
+      <p class="help">Se você sente que precisa de ajuda com a bebida, procure a unidade de saúde ou o CAPS AD mais próximo. Para apoio emocional, o CVV atende 24 horas pelo telefone 188.</p>
+    </div>
+
+    <div class="panel">
+      <details>
+        <summary>Ver respostas</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th class="num">Nº</th><th>Pergunta</th><th>Resposta</th><th class="num">Pontos</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </details>
+      <div class="row">
+        <button class="btn primary" id="pdf" type="button" hidden>Baixar PDF</button>
+        <button class="btn" id="copy" type="button">Copiar resultado</button>
+        <button class="btn" id="redo" type="button">Responder de novo</button>
+      </div>
+      <p class="small muted" id="status" role="status"></p>
+      <textarea id="fallback" hidden readonly aria-label="Resultado em texto"></textarea>
+    </div>
+
+    <p class="small muted">Referências: Babor, T. F., Higgins-Biddle, J. C., Saunders, J. B., &amp; Monteiro, M. G. (2001). <i>AUDIT: the Alcohol Use Disorders Identification Test. Guidelines for use in primary care</i> (2ª ed.). Organização Mundial da Saúde. Saunders, J. B., et al. (1993). <i>Addiction, 88</i>(6), 791–804. Validação no Brasil: Lima, C. T., et al. (2005). <i>Alcohol and Alcoholism, 40</i>(6), 584–589. O texto das perguntas foi traduzido da versão da OMS. O resultado é informativo e não é diagnóstico nem avaliação clínica.</p>
+  </section>
+
+  <footer class="foot">
+    <p><strong>Espaço GT</strong> · Psicologia e Psicoterapia</p>
+    <p>Versão digital: Neuropsicólogo Paulo Gomes · CRP 11/13235</p>
+  </footer>
+</div>
+
+<script>
+/*DATA-START*/
+var FREQ1 = ["Nunca", "Mensalmente ou menos", "De 2 a 4 vezes por mês", "De 2 a 3 vezes por semana", "4 ou mais vezes por semana"];
+var FREQ2 = ["1 ou 2", "3 ou 4", "5 ou 6", "7, 8 ou 9", "10 ou mais"];
+var FREQ3 = ["Nunca", "Menos do que uma vez por mês", "Mensalmente", "Semanalmente", "Todos ou quase todos os dias"];
+var YN3 = ["Não", "Sim, mas não nos últimos 12 meses", "Sim, nos últimos 12 meses"];
+var ITEMS = [
+  { t: "Com que frequência você consome bebidas que contêm álcool?", stem: "Sobre o seu consumo de bebidas com álcool:", labels: FREQ1, pts: [0, 1, 2, 3, 4], dose: false },
+  { t: "Num dia em que você bebe, quantas doses você costuma tomar?", stem: "Sobre o seu consumo de bebidas com álcool:", labels: FREQ2, pts: [0, 1, 2, 3, 4], dose: true },
+  { t: "Com que frequência você toma seis ou mais doses de uma vez?", stem: "Sobre o seu consumo de bebidas com álcool:", labels: FREQ3, pts: [0, 1, 2, 3, 4], dose: true },
+  { t: "Quantas vezes você achou que não conseguiria parar de beber depois de começar?", stem: "Pensando nos últimos 12 meses:", labels: FREQ3, pts: [0, 1, 2, 3, 4] },
+  { t: "Quantas vezes você deixou de fazer o que era esperado de você por causa da bebida?", stem: "Pensando nos últimos 12 meses:", labels: FREQ3, pts: [0, 1, 2, 3, 4] },
+  { t: "Quantas vezes você precisou beber pela manhã para se sentir melhor depois de ter bebido bastante no dia anterior?", stem: "Pensando nos últimos 12 meses:", labels: FREQ3, pts: [0, 1, 2, 3, 4] },
+  { t: "Quantas vezes você sentiu culpa ou remorso depois de beber?", stem: "Pensando nos últimos 12 meses:", labels: FREQ3, pts: [0, 1, 2, 3, 4] },
+  { t: "Quantas vezes você não conseguiu se lembrar do que aconteceu na noite anterior por causa da bebida?", stem: "Pensando nos últimos 12 meses:", labels: FREQ3, pts: [0, 1, 2, 3, 4] },
+  { t: "Você ou outra pessoa já se machucou ou foi prejudicada por causa do seu consumo de bebida?", stem: "Ao longo da sua vida:", labels: YN3, pts: [0, 2, 4] },
+  { t: "Algum parente, amigo, médico ou outro profissional de saúde já se preocupou com o seu consumo de bebida ou sugeriu que você diminuísse?", stem: "Ao longo da sua vida:", labels: YN3, pts: [0, 2, 4] }
+];
+var N = ITEMS.length;
+var ZONES = [
+  { roman: "I",   name: "Baixo risco",          text: "Padrão de baixo risco de problemas com álcool. Informações sobre os efeitos do álcool ajudam a manter esse padrão." },
+  { roman: "II",  name: "Uso de risco",         text: "Padrão de uso de risco. Vale conversar com um profissional sobre reduzir o consumo, com orientação breve." },
+  { roman: "III", name: "Uso nocivo",           text: "Padrão de uso nocivo. Recomenda-se aconselhamento breve e acompanhamento, com avaliação diagnóstica se houver suspeita de dependência." },
+  { roman: "IV",  name: "Possível dependência", text: "Possível dependência de álcool. Recomenda-se avaliação diagnóstica e tratamento com um profissional especializado." }
+];
+var DOMAINS = [
+  { name: "Consumo", items: [0, 1, 2], max: 12, desc: "Frequência e quantidade de álcool (perguntas 1 a 3)." },
+  { name: "Sintomas de dependência", items: [3, 4, 5], max: 12, desc: "Perda de controle, prejuízo de tarefas e bebida pela manhã (perguntas 4 a 6)." },
+  { name: "Problemas e danos", items: [6, 7, 8, 9], max: 16, desc: "Culpa, esquecimentos, lesões e preocupação de outras pessoas (perguntas 7 a 10)." }
+];
+function zoneIndex(s, cut) { return s < cut ? 0 : (s < 16 ? 1 : (s < 20 ? 2 : 3)); }
+function zoneRanges(cut) { return [[0, cut - 1], [cut, 15], [16, 19], [20, 40]]; }
+function score(ans, cut) {
+  var v = ans.map(function (a) { return a === null ? 0 : a; });
+  var sum = 0; v.forEach(function (x) { sum += x; });
+  var z = zoneIndex(sum, cut);
+  var doms = DOMAINS.map(function (d) { var n = 0; d.items.forEach(function (i) { n += v[i]; }); return { name: d.name, n: n, max: d.max, desc: d.desc }; });
+  var flags = [];
+  [3, 4, 5].forEach(function (i) { if (v[i] >= 2) flags.push("Pergunta " + (i + 1) + ": " + v[i] + " pontos (sintoma de dependência)."); });
+  [8, 9].forEach(function (i) { if (v[i] === 4) flags.push("Pergunta " + (i + 1) + ": sim, nos últimos 12 meses."); });
+  return { sum: sum, zone: z, cut: cut, doms: doms, flags: flags, vals: v, pos: (sum + 0.5) / 41 };
+}
+function zoneCells(cut) { return [cut, 16 - cut, 4, 21]; }
+/*DATA-END*/
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ans = [], path = [];
+  function reset() { ans = []; path = []; for (var i = 0; i < N; i++) ans.push(null); }
+  reset();
+  var idx = 0, timer = null, lastText = "", lastResult = null, cut = 8;
+  var downloads = null, logoData = null;
+  var today = function () { return new Date().toLocaleDateString("pt-BR"); };
+  var CREDIT = "Versão digital: Neuropsicólogo Paulo Gomes · CRP 11/13235";
+
+  function show(which) {
+    ["intro", "quiz", "result"].forEach(function (id) { $(id).hidden = id !== which; });
+    document.body.setAttribute("data-screen", which);
+    window.scrollTo(0, 0);
+  }
+
+  function setProgress(n) {
+    $("pct").textContent = Math.round(n / N * 100) + "%";
+    $("pfill").style.width = (n / N * 100) + "%";
+    $("pbar").setAttribute("aria-valuenow", n);
+  }
+
+  // Regras de salto da OMS: "Nunca" na pergunta 1, ou soma 0 nas perguntas 2 e 3, leva às perguntas 9 e 10.
+  function nextIdx(i) {
+    if (i === 0 && ans[0] === 0) return 8;
+    if (i === 2 && (ans[1] || 0) + (ans[2] || 0) === 0) return 8;
+    return i + 1;
+  }
+
+  function render() {
+    var it = ITEMS[idx];
+    $("count").textContent = "Pergunta " + (idx + 1) + " de " + N;
+    setProgress(idx);
+    $("stem").textContent = it.stem;
+    $("q").textContent = it.t;
+    $("hint").hidden = !it.dose;
+    var box = $("opts");
+    box.textContent = "";
+    it.labels.forEach(function (lab, k) {
+      var p = it.pts[k];
+      var w = document.createElement("div"); w.className = "opt";
+      var inp = document.createElement("input");
+      inp.type = "radio"; inp.name = "resp"; inp.id = "o" + p; inp.value = p;
+      if (ans[idx] === p) inp.checked = true;
+      inp.addEventListener("change", function () { choose(p); });
+      var l = document.createElement("label"); l.htmlFor = inp.id;
+      var s = document.createElement("span"); s.className = "n"; s.textContent = p;
+      var t = document.createElement("span"); t.textContent = lab;
+      l.appendChild(s); l.appendChild(t);
+      w.appendChild(inp); w.appendChild(l); box.appendChild(w);
+    });
+    $("back").disabled = path.length === 0;
+    $("next").textContent = idx === N - 1 ? "Ver resultado" : "Próxima";
+    $("next").disabled = ans[idx] === null;
+    $("q").focus({ preventScroll: true });
+  }
+
+  function choose(p) {
+    ans[idx] = p;
+    var j;
+    if (idx === 0 && p === 0) { for (j = 1; j <= 7; j++) ans[j] = null; }
+    if (idx === 2 && (ans[1] || 0) + p === 0) { for (j = 3; j <= 7; j++) ans[j] = null; }
+    $("next").disabled = false;
+    setProgress(idx + 1);
+    clearTimeout(timer);
+    if (idx < N - 1) {
+      var at = idx;
+      timer = setTimeout(function () { if (idx === at) { next(); } }, 240);
+    }
+  }
+
+  function next() {
+    if (ans[idx] === null) return;
+    clearTimeout(timer);
+    if (idx === N - 1) { showResult(); return; }
+    path.push(idx);
+    idx = nextIdx(idx);
+    render();
+  }
+
+  function back() {
+    clearTimeout(timer);
+    if (path.length) { idx = path.pop(); render(); }
+  }
+
+  function showResult() {
+    var r = score(ans, cut);
+    var nome = $("nome").value.trim();
+    var zr = zoneRanges(cut), zc = zoneCells(cut);
+    var Z = ZONES[r.zone];
+    lastResult = { r: r, nome: nome, data: today(), ans: ans.slice() };
+    $("who").textContent = (nome ? nome + " · " : "") + lastResult.data;
+    $("score").textContent = r.sum;
+    $("bandPill").textContent = "Zona " + Z.roman + " · " + Z.name.toLowerCase();
+    $("bandText").textContent = Z.text;
+    $("careHigh").hidden = r.zone < 2;
+
+    var g = $("gauge"); g.textContent = "";
+    g.setAttribute("aria-label", "Pontuação " + r.sum + " de 40; zona " + Z.roman + ", " + Z.name.toLowerCase());
+    var pin = document.createElement("div"); pin.className = "pin"; pin.textContent = r.sum;
+    pin.style.left = "clamp(14px, " + (r.pos * 100) + "%, calc(100% - 14px))";
+    var segs = document.createElement("div"); segs.className = "segs";
+    ZONES.forEach(function (z, i) {
+      var s = document.createElement("i");
+      s.style.flex = zc[i] + " 1 0"; s.style.background = "var(--z" + (i + 1) + ")";
+      segs.appendChild(s);
+    });
+    g.appendChild(pin); g.appendChild(segs);
+    var lg = $("legend"); lg.textContent = "";
+    ZONES.forEach(function (z, i) {
+      var el = document.createElement("div"); el.className = "lg" + (i === r.zone ? " on" : "");
+      var sw = document.createElement("i"); sw.style.background = "var(--z" + (i + 1) + ")";
+      var tx = document.createElement("span");
+      var b = document.createElement("b"); b.textContent = "Zona " + z.roman + " · " + z.name;
+      tx.appendChild(b); tx.appendChild(document.createTextNode(zr[i][0] + " a " + zr[i][1]));
+      el.appendChild(sw); el.appendChild(tx); lg.appendChild(el);
+    });
+
+    var subs = $("subs"); subs.textContent = "";
+    r.doms.forEach(function (d) {
+      var el = document.createElement("div"); el.className = "sub";
+      var head = document.createElement("div"); head.className = "sub-head";
+      var h = document.createElement("h3"); h.textContent = d.name;
+      var val = document.createElement("span"); val.className = "sub-val"; val.textContent = d.n + " de " + d.max;
+      head.appendChild(h); head.appendChild(val);
+      var tr = document.createElement("div"); tr.className = "track";
+      tr.setAttribute("role", "img"); tr.setAttribute("aria-label", d.name + ": " + d.n + " de " + d.max + " pontos");
+      var f = document.createElement("i"); f.style.width = (d.n / d.max * 100) + "%";
+      tr.appendChild(f);
+      var p = document.createElement("p"); p.className = "small muted"; p.textContent = d.desc;
+      el.appendChild(head); el.appendChild(tr); el.appendChild(p);
+      subs.appendChild(el);
+    });
+    var fl = $("flags"); fl.textContent = "";
+    r.flags.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; fl.appendChild(li); });
+    $("flagsBox").hidden = r.flags.length === 0;
+
+    $("howText").textContent = "A pontuação soma as 10 respostas (0 a 40). Zonas segundo a OMS: I, baixo risco (0 a " + (cut - 1) + "); II, uso de risco (" + cut + " a 15); III, uso nocivo (16 a 19); IV, possível dependência (20 a 40)." +
+      (cut === 7 ? " Foi usado o ponto de corte de 7 pontos, sugerido pela OMS para mulheres e homens acima de 65 anos." : " O ponto de corte padrão para uso de risco é 8 pontos; a OMS sugere 7 para mulheres e homens acima de 65 anos.") +
+      " As perguntas 1 a 3 medem o consumo, as 4 a 6 os sintomas de dependência e as 7 a 10 os problemas e danos. A escala indica o padrão de consumo e não substitui avaliação clínica.";
+
+    var rows = $("rows"); rows.textContent = "";
+    ITEMS.forEach(function (it, i) {
+      var tr = document.createElement("tr");
+      var skipped = ans[i] === null;
+      var lab = skipped ? "Não se aplica (pergunta pulada)" : it.labels[it.pts.indexOf(ans[i])];
+      [String(i + 1), it.t, lab, String(r.vals[i])].forEach(function (c, j) {
+        var td = document.createElement("td");
+        if (j === 0 || j === 3) td.className = "num";
+        if (skipped && j === 2) td.className = "skip";
+        td.textContent = c; tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    });
+
+    lastText = "Escala AUDIT\n" + CREDIT + "\n" + (nome ? nome + " · " : "") + lastResult.data +
+      "\nPontuação: " + r.sum + " de 40 · Zona " + Z.roman + " (" + Z.name.toLowerCase() + ")\n" +
+      r.doms.map(function (d) { return d.name + ": " + d.n + " de " + d.max; }).join("\n") +
+      (r.flags.length ? "\nSinais de atenção: " + r.flags.join(" ") : "");
+    $("status").textContent = "";
+    $("fallback").hidden = true;
+    refreshPdf();
+    show("result");
+  }
+
+  function copy() {
+    var done = function () { $("status").textContent = "Resultado copiado."; };
+    var fail = function () {
+      var ta = $("fallback"); ta.value = lastText; ta.hidden = false; ta.focus(); ta.select();
+      $("status").textContent = "Não foi possível copiar sozinho. O texto está selecionado: use Ctrl+C ou o menu de copiar.";
+    };
+    try { navigator.clipboard.writeText(lastText).then(done, fail); } catch (e) { fail(); }
+  }
+
+  /* ---------- PDF ---------- */
+  // Dentro do claude.ai o arquivo sai pelo recurso "downloads"; em um site próprio, o jsPDF salva direto.
+  var HAS_CLAUDE = !!(window.claude && window.claude.use);
+  function refreshPdf() { $("pdf").hidden = !(window.jspdf && window.jspdf.jsPDF && (downloads || !HAS_CLAUDE)); }
+
+  function buildPdf(res) {
+    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+    var PW = 210, M = 16, CW = PW - 2 * M, BOTTOM = 280;
+    var TEAL = [15, 122, 146], INK = [20, 32, 42], MUTED = [85, 98, 111], LINE = [216, 224, 230],
+        SOFT = [221, 240, 245], BAND = [30, 34, 43], TRACK = [225, 232, 237],
+        ZC = [[207, 233, 240], [140, 202, 218], [63, 160, 184], [12, 94, 115]],
+        WARN = [180, 71, 42], WARNSOFT = [252, 235, 228];
+    var r = res.r, Z = ZONES[r.zone], zr = zoneRanges(r.cut), zc = zoneCells(r.cut), y;
+
+    function color(c) { doc.setTextColor(c[0], c[1], c[2]); }
+    function fill(c) { doc.setFillColor(c[0], c[1], c[2]); }
+    function ensure(need) { if (y + need > BOTTOM) { doc.addPage(); y = 20; } }
+
+    // faixa de marca
+    fill(BAND); doc.rect(0, 0, PW, 40, "F");
+    if (logoData) { var lh = 40, lw = lh * 1400 / 600; doc.addImage(logoData, "JPEG", (PW - lw) / 2, 0, lw, lh); }
+    fill(TEAL); doc.rect(0, 40, PW, 1.2, "F");
+
+    y = 52;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); color(TEAL);
+    doc.text("ALCOHOL USE DISORDERS IDENTIFICATION TEST \u00B7 AUDIT", M, y);
+    y += 8;
+    doc.setFontSize(19); color(INK);
+    doc.text("Escala AUDIT", M, y);
+    y += 7;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10); color(MUTED);
+    doc.text((res.nome ? "Nome: " + res.nome + "   \u00B7   " : "") + "Data: " + res.data, M, y);
+    y += 9;
+
+    // pontuação
+    var tl = doc.splitTextToSize(Z.text, CW - 62);
+    var bh = Math.max(34, 20 + tl.length * 4.6);
+    fill(SOFT); doc.roundedRect(M, y, CW, bh, 2.5, 2.5, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(38); color(TEAL);
+    doc.text(String(r.sum), M + 9, y + 23);
+    doc.setFontSize(10); color(MUTED);
+    doc.text("de 40 pontos", M + 9, y + 29.5);
+    doc.setFontSize(12); color(INK);
+    doc.text("Zona " + Z.roman + " \u00B7 " + Z.name, M + 54, y + 10);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
+    doc.text(tl, M + 54, y + 17);
+    y += bh + 6;
+
+    // aviso para zonas III e IV
+    if (r.zone >= 2) {
+      var al = doc.splitTextToSize("Quem bebe com frequência e em grande quantidade não deve parar de beber de repente por conta própria: a abstinência pode ser perigosa. Recomenda-se acompanhamento médico, na unidade de saúde ou no CAPS AD.", CW - 10);
+      var ah = al.length * 4.4 + 9;
+      fill(WARNSOFT); doc.roundedRect(M, y, CW, ah, 2, 2, "F");
+      fill(WARN); doc.rect(M, y, 1.6, ah, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); color(WARN);
+      doc.text("Importante", M + 6, y + 5.5);
+      doc.setFont("helvetica", "normal"); color(INK);
+      doc.text(al, M + 6, y + 10.5);
+      y += ah + 6;
+    }
+
+    // zonas de risco
+    ensure(46);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); color(INK);
+    doc.text("Zona de risco", M, y);
+    y += 16;
+    var barY = y, gx = M;
+    ZONES.forEach(function (z, i) {
+      var w = CW * zc[i] / 41;
+      fill(ZC[i]); doc.rect(gx, barY, w, 4.5, "F");
+      gx += w;
+    });
+    doc.setDrawColor(255, 255, 255); doc.setLineWidth(0.5);
+    gx = M;
+    for (var k = 0; k < 3; k++) { gx += CW * zc[k] / 41; doc.line(gx, barY, gx, barY + 4.5); }
+    var px = M + CW * r.pos;
+    fill(INK); doc.circle(px, barY - 6.2, 3.7, "F");
+    doc.triangle(px - 1.8, barY - 3, px + 1.8, barY - 3, px, barY - 0.4, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(255, 255, 255);
+    doc.text(String(r.sum), px, barY - 5.1, { align: "center" });
+    var colW = CW / 4;
+    ZONES.forEach(function (z, i) {
+      var lx = M + i * colW;
+      fill(ZC[i]); doc.roundedRect(lx, barY + 9, 3, 3, 0.6, 0.6, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8); color(i === r.zone ? TEAL : INK);
+      doc.text("Zona " + z.roman, lx + 4.5, barY + 11.4);
+      doc.setFont("helvetica", "normal"); color(i === r.zone ? TEAL : INK);
+      doc.text(z.name, lx + 4.5, barY + 15.2);
+      color(MUTED);
+      doc.text(zr[i][0] + " a " + zr[i][1], lx + 4.5, barY + 19);
+    });
+    y = barY + 28;
+
+    // domínios
+    ensure(60);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); color(INK);
+    doc.text("Resultado por domínio", M, y);
+    y += 8;
+    r.doms.forEach(function (d) {
+      ensure(18);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); color(INK);
+      doc.text(d.name, M, y);
+      doc.setFont("helvetica", "normal"); color(TEAL);
+      doc.text(d.n + " de " + d.max + " pontos", M + CW, y, { align: "right" });
+      fill(TRACK); doc.roundedRect(M, y + 3, CW, 3, 1.5, 1.5, "F");
+      if (d.n > 0) { fill(TEAL); doc.roundedRect(M, y + 3, Math.max(3, d.n / d.max * CW), 3, 1.5, 1.5, "F"); }
+      doc.setFontSize(8.5); color(MUTED);
+      doc.text(d.desc, M, y + 11.5);
+      y += 18;
+    });
+
+    // sinais de atenção
+    if (r.flags.length) {
+      var ft = "Sinais de atenção: " + r.flags.join(" ") + " A OMS sugere considerar o nível de cuidado seguinte ao da zona nesses casos.";
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9); color(INK);
+      var fls = doc.splitTextToSize(ft, CW);
+      ensure(fls.length * 4 + 4);
+      doc.text(fls, M, y);
+      y += fls.length * 4 + 4;
+    }
+    y += 4;
+
+    // respostas
+    ensure(50);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); color(INK);
+    doc.text("Respostas por pergunta", M, y);
+    y += 7;
+    function thead() {
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); color(MUTED);
+      doc.text("Nº", M, y); doc.text("PERGUNTA", M + 9, y); doc.text("RESPOSTA", M + 108, y);
+      doc.text("PONTOS", M + CW, y, { align: "right" });
+      doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.3);
+      doc.line(M, y + 1.8, M + CW, y + 1.8);
+      y += 6;
+    }
+    thead();
+    ITEMS.forEach(function (it, i) {
+      var skipped = res.ans[i] === null;
+      var lab = skipped ? "Não se aplica (pulada)" : it.labels[it.pts.indexOf(res.ans[i])];
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8.5);
+      var tx = doc.splitTextToSize(it.t, 94);
+      var rs = doc.splitTextToSize(lab, 52);
+      var rh = Math.max(tx.length, rs.length) * 3.7 + 2.9;
+      if (y + rh > BOTTOM) { doc.addPage(); y = 20; thead(); }
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); color(INK);
+      doc.text(String(i + 1), M, y);
+      doc.text(tx, M + 9, y);
+      color(skipped ? MUTED : INK); doc.text(rs, M + 108, y);
+      color(INK); doc.text(String(r.vals[i]), M + CW, y, { align: "right" });
+      doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.2);
+      doc.line(M, y + rh - 2.4, M + CW, y + rh - 2.4);
+      y += rh;
+    });
+    y += 5;
+
+    // notas
+    var notes = [
+      "A pontuação soma as 10 respostas (0 a 40). As perguntas 1 a 8 valem de 0 a 4 pontos; as perguntas 9 e 10 valem 0, 2 ou 4. Zonas segundo a OMS: I, baixo risco (0 a " + (r.cut - 1) + "); II, uso de risco (" + r.cut + " a 15); III, uso nocivo (16 a 19); IV, possível dependência (20 a 40). Ponto de corte usado neste relatório: " + r.cut + " pontos" + (r.cut === 7 ? " (sugerido pela OMS para mulheres e homens acima de 65 anos)." : " (padrão; a OMS sugere 7 para mulheres e homens acima de 65 anos)."),
+      "Perguntas 1 a 3: consumo; 4 a 6: sintomas de dependência; 7 a 10: problemas e danos. Se a pergunta 1 foi \u201CNunca\u201D, ou se a soma das perguntas 2 e 3 foi zero, as perguntas intermediárias são puladas e valem 0. Uma dose equivale, aproximadamente, a 1 lata de cerveja (350 ml), 1 taça de vinho (cerca de 120 ml) ou 1 dose de destilado (cerca de 40 ml).",
+      "Referências: Babor, T. F., Higgins-Biddle, J. C., Saunders, J. B., & Monteiro, M. G. (2001). AUDIT: the Alcohol Use Disorders Identification Test. Guidelines for use in primary care (2ª ed.). OMS. Saunders, J. B., et al. (1993). Addiction, 88(6), 791\u2013804. Lima, C. T., et al. (2005). Alcohol and Alcoholism, 40(6), 584\u2013589. O texto das perguntas foi traduzido da versão da OMS.",
+      "Este resultado é uma triagem do padrão de consumo e não constitui diagnóstico nem avaliação psicológica. A interpretação clínica cabe a profissional habilitado. Para apoio emocional, o CVV atende 24 horas pelo 188."
+    ];
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); color(MUTED);
+    notes.forEach(function (n) {
+      var ls = doc.splitTextToSize(n, CW);
+      ensure(ls.length * 3.4 + 2.5);
+      doc.text(ls, M, y);
+      y += ls.length * 3.4 + 2.5;
+    });
+
+    // rodapé em todas as páginas
+    var pages = doc.getNumberOfPages();
+    for (var p = 1; p <= pages; p++) {
+      doc.setPage(p);
+      doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.3);
+      doc.line(M, 286, M + CW, 286);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); color(MUTED);
+      doc.text("Espaço GT \u00B7 Psicologia e Psicoterapia   |   " + CREDIT, M, 290.5);
+      doc.text("Página " + p + " de " + pages, M + CW, 290.5, { align: "right" });
+    }
+    return doc;
+  }
+
+  function savePdf() {
+    if (!lastResult || (HAS_CLAUDE && !downloads)) return;
+    var st = $("status");
+    var doc;
+    try { doc = buildPdf(lastResult); } catch (e) { st.textContent = "Não foi possível montar o PDF. Use \u201CCopiar resultado\u201D."; return; }
+    var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var name = "AUDIT-resultado-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".pdf";
+    if (!HAS_CLAUDE) {
+      try { doc.save(name); st.textContent = "PDF gerado."; } catch (e) { st.textContent = "Não foi possível gerar o PDF. Use \u201CCopiar resultado\u201D."; }
+      return;
+    }
+    downloads.save({ filename: name, data: doc.output("arraybuffer") }).then(function () {
+      st.textContent = "PDF salvo.";
+    }, function (err) {
+      var c = err && err.code;
+      if (c === "declined") st.textContent = "Download cancelado.";
+      else if (c === "rate_limited") st.textContent = "Aguarde um instante e tente baixar de novo.";
+      else if (c === "host_unavailable") st.textContent = "Este aplicativo não salva arquivos. Abra a página em um navegador ou em um computador para baixar o PDF.";
+      else st.textContent = "Não foi possível salvar o PDF aqui. Use \u201CCopiar resultado\u201D.";
+    });
+  }
+
+  // logo para o PDF e capacidade de download (ambos opcionais)
+  try {
+    fetch("logo-banner.jpg").then(function (r) { return r.blob(); }).then(function (b) {
+      var fr = new FileReader(); fr.onload = function () { logoData = fr.result; }; fr.readAsDataURL(b);
+    }).catch(function () {});
+  } catch (e) {}
+  try {
+    if (window.claude && window.claude.use) {
+      window.claude.use("downloads").then(function (d) { downloads = d; refreshPdf(); }, function () {});
+    }
+  } catch (e) {}
+
+  $("start").addEventListener("click", function () { cut = parseInt($("corte").value, 10) || 8; idx = 0; path = []; show("quiz"); render(); });
+  $("back").addEventListener("click", back);
+  $("next").addEventListener("click", next);
+  $("copy").addEventListener("click", copy);
+  $("pdf").addEventListener("click", savePdf);
+  $("redo").addEventListener("click", function () { reset(); idx = 0; show("intro"); });
+  document.addEventListener("keydown", function (e) {
+    if ($("quiz").hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[0-4]$/.test(e.key)) {
+      var inp = $("o" + e.key); if (inp) { inp.checked = true; choose(Number(e.key)); }
+    }
+  });
+  document.body.setAttribute("data-screen", "intro");
+})();
+</script>
+</body>
+</html>
